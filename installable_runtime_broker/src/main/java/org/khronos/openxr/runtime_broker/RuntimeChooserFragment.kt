@@ -38,7 +38,7 @@ class RuntimeChooserFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         setHasOptionsMenu(true)
         _binding = FragmentRuntimeChooserBinding.inflate(inflater, container, false)
         return binding.root
@@ -67,10 +67,9 @@ class RuntimeChooserFragment : Fragment() {
         )
         binding.runtimeList.adapter = adapter
 
-        runtimeViewModel.runtimes.observe(
-            viewLifecycleOwner,
-            { runtimes -> adapter.submitList(runtimes) }
-        )
+        runtimeViewModel.runtimes.observe(viewLifecycleOwner) { runtimes ->
+            adapter.submitList(runtimes)
+        }
         runtimeViewModel.load()
     }
 

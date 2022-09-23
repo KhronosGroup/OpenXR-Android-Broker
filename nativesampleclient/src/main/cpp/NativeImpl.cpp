@@ -191,7 +191,8 @@ static constexpr auto ABI = "x86_64";
 #endif
 
 extern "C" jstring
-Java_org_khronos_openxr_nativesampleclient_MainActivity_getRuntime(JNIEnv *env, jclass clazz,
+Java_org_khronos_openxr_nativesampleclient_MainActivity_getRuntime(JNIEnv *env,
+                                                                   [[maybe_unused]] jclass clazz,
                                                                    jobject context)
 {
     jni::init(env);
