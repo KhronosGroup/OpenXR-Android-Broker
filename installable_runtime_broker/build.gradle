@@ -14,7 +14,7 @@ android {
         ReleaseSigning {
         }
     }
-    compileSdkVersion 30
+    compileSdkVersion 33
 
     defaultConfig {
         applicationId "org.khronos.openxr.runtime_broker"
