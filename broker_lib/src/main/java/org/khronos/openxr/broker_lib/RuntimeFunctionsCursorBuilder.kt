@@ -3,6 +3,7 @@
 package org.khronos.openxr.broker_lib
 
 import android.database.MatrixCursor
+import android.provider.BaseColumns
 import org.khronos.openxr.broker_lib.RuntimeFunctionsCursorBuilder.ColumnFiller
 import org.khronos.openxr.runtime_broker.utils.BrokerContract.Functions.Columns
 import org.khronos.openxr.runtime_broker.utils.RuntimeData
@@ -15,7 +16,7 @@ internal class RuntimeFunctionsCursorBuilder(runtime: RuntimeData?, projection: 
         private val columnFillerHashMap = HashMap<String, ColumnFiller?>()
 
         init {
-            columnFillerHashMap[Columns._ID] =
+            columnFillerHashMap[BaseColumns._ID] =
                 ColumnFiller { item: Int, _: Entry -> item }
             columnFillerHashMap[Columns.FUNCTION_NAME] =
                 ColumnFiller { _: Int, data: Entry -> data.functionName }

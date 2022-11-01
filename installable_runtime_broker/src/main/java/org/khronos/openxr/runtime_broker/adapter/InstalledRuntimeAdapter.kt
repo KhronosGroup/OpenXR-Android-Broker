@@ -41,7 +41,7 @@ class InstalledRuntimeAdapter :
             binding.root.setOnClickListener {
                 itemClickListener?.invoke(
                     binding.runtime!!,
-                    adapterPosition
+                    bindingAdapterPosition
                 )
             }
         }
