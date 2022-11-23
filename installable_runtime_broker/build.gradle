@@ -15,18 +15,19 @@ android {
         ReleaseSigning {
         }
     }
+
+    namespace 'org.khronos.openxr.runtime_broker'
     compileSdkVersion 33
 
     defaultConfig {
         applicationId "org.khronos.openxr.runtime_broker"
         minSdkVersion 26
-        targetSdkVersion 31
+        targetSdk defaultTargetSdkVersion
         versionCode 2
         versionName "0.9"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
-    namespace 'org.khronos.openxr.runtime_broker'
 
     buildTypes {
         release {

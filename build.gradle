@@ -4,6 +4,8 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
     ext {
+        defaultTargetSdkVersion = 31
+
         kotlinVersion = '1.8.10'
         gradlePluginVersion = '7.4.1'
         desugarVersion = '1.1.5'

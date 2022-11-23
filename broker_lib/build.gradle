@@ -8,11 +8,12 @@ plugins {
 }
 
 android {
-    compileSdkVersion 33
 
+    compileSdkVersion 33
+    namespace 'org.khronos.openxr.broker_lib'
     defaultConfig {
         minSdkVersion 24
-        targetSdkVersion 31
+        targetSdk defaultTargetSdkVersion
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
