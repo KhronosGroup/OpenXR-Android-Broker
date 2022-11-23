@@ -4,8 +4,6 @@ package org.khronos.openxr.runtime_broker.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
 import org.khronos.openxr.broker_lib.OpenXRLoaderUtils
 import org.khronos.openxr.runtime_broker.BuildConfig
 import org.khronos.openxr.runtime_broker.utils.RuntimeData
@@ -62,17 +60,9 @@ class RuntimeRepositoryImpl @Inject constructor(private val context: Context) : 
     }
 
     private fun getPreference(context: Context): SharedPreferences {
-        val masterKey = MasterKey.Builder(context)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .setUserAuthenticationRequired(false)
-            .build()
-
-        return EncryptedSharedPreferences.create(
-            context,
+        return context.getSharedPreferences(
             "${BuildConfig.APPLICATION_ID}.preferences",
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+            Context.MODE_PRIVATE
         )
     }
 

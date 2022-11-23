@@ -13,7 +13,6 @@ buildscript {
         androidxConstraintLayoutVersion = '2.1.0'
         androidxCoreVersion = "1.6.0"
         androidxNavigationVersion = "2.3.5"
-        androidxSecurityVersion = '1.1.0-alpha03'
         androidxRecyclerViewVersion = '1.2.1'
         androidxCardViewVersion = '1.0.0'
 
