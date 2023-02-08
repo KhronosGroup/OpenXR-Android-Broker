@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: CC0-1.0
+# SPDX-FileCopyrightText: 2018-2023 Collabora, Ltd. and the Monado contributors
+
+{# ignore the warning, this is actually the template to edit. #}
+###############################################
+#          GENERATED - DO NOT EDIT            #
+# see .gitlab-ci/containers.yml.jinja instead #
+###############################################
+{#
+useful links:
+https://freedesktop.pages.freedesktop.org/ci-templates/
+https://freedesktop.pages.freedesktop.org/ci-templates/ci-fairy.html#templating-gitlab-ci-yml
+https://gitlab.freedesktop.org/freedesktop/ci-templates
+
+Config file used for all templates: .gitlab-ci/config.yml
+.gitlab-ci.yml template: .gitlab-ci/ci.template
+.gitlab-ci/distributions template (for reprepro): .gitlab-ci/distributions.jinja
+.gitlab-ci/reprepro.sh template: .gitlab-ci/reprepro.sh.jinja
+
+The following will update all files from templates:
+make -f .gitlab-ci/ci-scripts.mk
+#}
+
+variables:
+  FDO_UPSTREAM_REPO: monado/utilities/openxr-android-broker
+
+.templates_sha: &templates_sha {{fdo_ci_templates_sha}}
+
+include:
+{% for distro in distributions %}
+  # {{ distro.name | capitalize }}
+  - project: "freedesktop/ci-templates"
+    ref: *templates_sha
+    file: "/templates/{{distro.name}}.yml"
+{% endfor %}
+
+{% for distro in distributions -%} {%- for image in distro.images %}
+
+# Variables for build and usage of {{ distro.name|capitalize }} {{image.codename}} image
+.monado.variables.{{distro.name}}:{{image.codename}}:
+  variables:
+    FDO_DISTRIBUTION_VERSION: "{{ image["distro_version"] | default(image.codename) }}"
+    FDO_DISTRIBUTION_TAG: "{{image["tag"]}}"
+{% if "repo_suffix" in image %}
+    FDO_REPO_SUFFIX: {{image["repo_suffix"]}}
+{% endif %}
+{% endfor -%} {%- endfor %}
+
+###
+# Container prep jobs
+
+{%- for distro in distributions -%} {%- for image in distro.images %}
+
+# Make {{ distro.name|capitalize }} {{image.codename}} image
+{{distro.name}}:{{image.codename}}:container_prep:
+  stage: container_prep
+  extends:
+    - .monado.variables.{{distro.name}}:{{image.codename}}
+    - .fdo.container-build@{{distro.name}} # from ci-templates
+  only:
+    changes:
+      - .gitlab-ci/**/*
+  variables:
+    {# The packages list is actually a mapping, not an array, but the same syntax works. #}
+    {# Needed to be a mapping so it could be "merged" #}
+    FDO_DISTRIBUTION_PACKAGES: '{{image.packages | sort | join(" ")}}'
+{% if "script" in image %}
+    FDO_DISTRIBUTION_EXEC: 'bash .gitlab-ci/{{image["script"]}}'
+{% endif %}
+{% endfor -%} {%- endfor %}
+
+{# Macro to compute job name to extend to use image given distro and image objects#}
+{% macro base_job_to_use_image(distro, image) %}.monado.image.{{distro.name}}:{{image.codename}}{% endmacro -%}
+
+###
+# Container usage base jobs
+{% for distro in distributions -%} {%- for image in distro.images %}
+
+# Base for using {{ distro.name|capitalize }} {{image.codename}} image
+{{base_job_to_use_image(distro, image)}}:
+  extends:
+    - .monado.variables.{{distro.name}}:{{image.codename}}
+    - .fdo.{{ "suffixed" if "repo_suffix" in image else "distribution" }}-image@{{distro.name}} # from ci-templates
+
+{% if "android_compile_sdk" in image %}
+  before_script:
+    # For caching gradle stuff
+    - export GRADLE_USER_HOME=`pwd`/.gradlehome
+    - cp .gitlab-ci/local.properties .
+
+  variables:
+    GRADLE_ARGS: "-Porg.gradle.daemon=false "
+  cache:
+    paths:
+      - .gradlehome/wrapper
+      - .gradlehome/caches
+{% endif %}
+
+{% endfor -%} {%- endfor %}

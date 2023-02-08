@@ -1,11 +1,32 @@
-# Copyright 2020-2021, Collabora, Ltd.
+# Copyright 2020-2023, Collabora, Ltd.
 # SPDX-License-Identifier: BSL-1.0
+
+stages:
+  - container_prep
+  - build
+
+include: ".gitlab-ci/containers.yml"
 
 # Check reuse.software compliance
 reuse:
+  stage: build
   image:
     name: fsfe/reuse:latest
     entrypoint: [""]
   script:
     - git clean -f
     - reuse lint
+
+# Do the build
+android:build:
+  stage: build
+  extends: .monado.image.debian:bullseye-android-sdk
+  script:
+    - ./gradlew clean
+    - ./gradlew assembleDebug
+    - ./gradlew assembleRelease
+  artifacts:
+   paths:
+     - sampleclient/build/outputs/apk/debug/sampleclient-debug.apk
+     - installable_runtime_broker/build/outputs/apk/debug/installable_runtime_broker-debug.apk
+     - installable_runtime_broker/build/outputs/apk/release/installable_runtime_broker-release-unsigned.apk
