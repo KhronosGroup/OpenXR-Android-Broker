@@ -72,13 +72,13 @@ public class MainActivity extends AppCompatActivity {
                 String.format(
                         "Found runtime so %s in package %s - has_functions = %d",
                         cursor.getString(
-                                cursor.getColumnIndex(
+                                cursor.getColumnIndexOrThrow(
                                         BrokerContract.ActiveRuntime.Columns.SO_FILENAME)),
                         cursor.getString(
-                                cursor.getColumnIndex(
+                                cursor.getColumnIndexOrThrow(
                                         BrokerContract.ActiveRuntime.Columns.PACKAGE_NAME)),
                         cursor.getInt(
-                                cursor.getColumnIndex(
+                                cursor.getColumnIndexOrThrow(
                                         BrokerContract.ActiveRuntime.Columns.HAS_FUNCTIONS)));
         cursor.close();
         return result;

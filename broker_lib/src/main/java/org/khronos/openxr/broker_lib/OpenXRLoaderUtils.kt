@@ -10,7 +10,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.util.Log
 import androidx.annotation.Keep
-import androidx.annotation.NonNull
 import java.util.*
 import org.khronos.openxr.runtime_broker.utils.RuntimeData
 
@@ -96,11 +95,7 @@ object OpenXRLoaderUtils {
      *   OpenXR runtimes of the given version.
      */
     @Keep
-    fun findOpenXRRuntimes(
-        context: Context,
-        majorVersion: Int,
-        abi: String
-    ): List<RuntimeData>? {
+    fun findOpenXRRuntimes(context: Context, majorVersion: Int, abi: String): List<RuntimeData>? {
         val runtimes = findOpenXRRuntimes(context, abi) ?: return null
         runtimes.removeIf { data: RuntimeData -> data.majorVersion != majorVersion.toLong() }
         if (runtimes.isEmpty()) {
