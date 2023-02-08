@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId "org.khronos.openxr.nativesampleclient"
-        minSdkVersion 24
+        minSdkVersion 26
         targetSdkVersion 31
         versionCode 1
         versionName "1.0"
