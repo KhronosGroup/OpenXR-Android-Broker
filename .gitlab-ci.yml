@@ -25,8 +25,10 @@ android:build:
     - ./gradlew clean
     - ./gradlew assembleDebug
     - ./gradlew assembleRelease
+    - cd installable_runtime_broker/ && ../gradlew bundle
   artifacts:
    paths:
      - sampleclient/build/outputs/apk/debug/sampleclient-debug.apk
      - installable_runtime_broker/build/outputs/apk/debug/installable_runtime_broker-debug.apk
      - installable_runtime_broker/build/outputs/apk/release/installable_runtime_broker-release-unsigned.apk
+     - installable_runtime_broker/build/outputs/bundle/release/installable_runtime_broker-release.aab
