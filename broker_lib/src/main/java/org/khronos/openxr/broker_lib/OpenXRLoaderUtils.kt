@@ -48,7 +48,7 @@ object OpenXRLoaderUtils {
      * @return A list of the RuntimeData corresponding to the runtimes, or null if there are no
      *   OpenXR runtimes.
      */
-    fun findOpenXRRuntimes(context: Context, @NonNull abi: String): MutableList<RuntimeData>? {
+    fun findOpenXRRuntimes(context: Context, abi: String): MutableList<RuntimeData>? {
         val packageManager = context.packageManager
         val intent = Intent(serviceName)
         val resolutions =
@@ -99,7 +99,7 @@ object OpenXRLoaderUtils {
     fun findOpenXRRuntimes(
         context: Context,
         majorVersion: Int,
-        @NonNull abi: String
+        abi: String
     ): List<RuntimeData>? {
         val runtimes = findOpenXRRuntimes(context, abi) ?: return null
         runtimes.removeIf { data: RuntimeData -> data.majorVersion != majorVersion.toLong() }
