@@ -7,4 +7,5 @@ reuse:
     name: fsfe/reuse:latest
     entrypoint: [""]
   script:
+    - git clean -f
     - reuse lint
