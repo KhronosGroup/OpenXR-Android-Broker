@@ -26,6 +26,7 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+    namespace 'org.khronos.openxr.runtime_broker'
 
     buildTypes {
         release {
