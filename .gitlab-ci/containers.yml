@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: CC0-1.0
+# SPDX-FileCopyrightText: 2018-2023 Collabora, Ltd. and the Monado contributors
+
+###############################################
+#          GENERATED - DO NOT EDIT            #
+# see .gitlab-ci/containers.yml.jinja instead #
+###############################################
+
+variables:
+  FDO_UPSTREAM_REPO: monado/utilities/openxr-android-broker
+
+.templates_sha: &templates_sha 976b2e1ed25998fe36f90fc8bb72fe2acbab405b
+
+include:
+  # Debian
+  - project: "freedesktop/ci-templates"
+    ref: *templates_sha
+    file: "/templates/debian.yml"
+
+
+# Variables for build and usage of Debian bullseye-android-sdk image
+.monado.variables.debian:bullseye-android-sdk:
+  variables:
+    FDO_DISTRIBUTION_VERSION: "bullseye"
+    FDO_DISTRIBUTION_TAG: "2023-02-08.0"
+    FDO_REPO_SUFFIX: android
+
+###
+# Container prep jobs
+# Make Debian bullseye-android-sdk image
+debian:bullseye-android-sdk:container_prep:
+  stage: container_prep
+  extends:
+    - .monado.variables.debian:bullseye-android-sdk
+    - .fdo.container-build@debian # from ci-templates
+  only:
+    changes:
+      - .gitlab-ci/**/*
+  variables:
+    FDO_DISTRIBUTION_PACKAGES: 'ca-certificates cmake default-jdk-headless git glslang-tools ninja-build pkg-config python3 unzip wget'
+    FDO_DISTRIBUTION_EXEC: 'bash .gitlab-ci/android_container_prep.sh'
+
+###
+# Container usage base jobs
+
+# Base for using Debian bullseye-android-sdk image
+.monado.image.debian:bullseye-android-sdk:
+  extends:
+    - .monado.variables.debian:bullseye-android-sdk
+    - .fdo.suffixed-image@debian # from ci-templates
+
+  before_script:
+    # For caching gradle stuff
+    - export GRADLE_USER_HOME=`pwd`/.gradlehome
+    - cp .gitlab-ci/local.properties .
+
+  variables:
+    GRADLE_ARGS: "-Porg.gradle.daemon=false "
+  cache:
+    paths:
+      - .gradlehome/wrapper
+      - .gradlehome/caches
+
