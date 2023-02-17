@@ -42,11 +42,12 @@ core.workflow(
         push = "update-jni-wrappers",
     ),
     destination_files = glob(["vendor/android-jni-wrappers/wrap/*"]),
-    origin_files = glob(["wrap/*"]),
+    origin_files = glob(["wrap/*", "README.md"]),
     authoring = authoring.pass_thru(author),
     transformations = [
         metadata.expose_label("GIT_DESCRIBE_CHANGE_VERSION"),
         metadata.replace_message("vendor/android-jni-wrappers: Update android-jni-wrappers from upstream ${GIT_DESCRIBE_CHANGE_VERSION}"),
         core.move("wrap/", "vendor/android-jni-wrappers/wrap/"),
+        core.move("README.md", "vendor/android-jni-wrappers/wrap/README.md"),
     ],
 )
