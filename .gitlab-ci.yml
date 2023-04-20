@@ -31,6 +31,7 @@ android:build:
   script:
     - ./gradlew clean
     - ./gradlew assembleDebug
+    - ./gradlew spotlessCheck
     - ./gradlew assembleRelease
     - cd installable_runtime_broker/ && ../gradlew bundle
   artifacts:
