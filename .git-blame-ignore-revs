@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2023, Collabora, Ltd.
+# SPDX-License-Identifier: CC0-1.0
+
+# Lets you ignore formatting-only commits, etc.
+
+# apply spotless
+cd2733cf986923a56b85e798d70a82916fbde7b8
