@@ -9,13 +9,13 @@
 variables:
   FDO_UPSTREAM_REPO: monado/utilities/openxr-android-broker
 
-.templates_sha: &templates_sha 976b2e1ed25998fe36f90fc8bb72fe2acbab405b
-
 include:
-  # Debian
   - project: "freedesktop/ci-templates"
-    ref: *templates_sha
-    file: "/templates/debian.yml"
+    ref: 976b2e1ed25998fe36f90fc8bb72fe2acbab405b
+    file:
+      - "/templates/debian.yml"
+  - local: .gitlab-ci/ci-rules.yml
+
 
 
 # Variables for build and usage of Debian bullseye-android-sdk image
@@ -31,14 +31,12 @@ include:
 debian:bullseye-android-sdk:container_prep:
   stage: container_prep
   extends:
+    - .container-rules
     - .monado.variables.debian:bullseye-android-sdk
     - .fdo.container-build@debian # from ci-templates
-  only:
-    changes:
-      - .gitlab-ci/**/*
   variables:
     FDO_DISTRIBUTION_PACKAGES: 'ca-certificates cmake default-jdk-headless git glslang-tools ninja-build pkg-config python3 unzip wget'
-    FDO_DISTRIBUTION_EXEC: 'bash .gitlab-ci/android_container_prep.sh'
+    FDO_DISTRIBUTION_EXEC: 'env FDO_CI_CONCURRENT=${FDO_CI_CONCURRENT} bash .gitlab-ci/android_container_prep.sh'
 
 ###
 # Container usage base jobs
@@ -46,6 +44,7 @@ debian:bullseye-android-sdk:container_prep:
 # Base for using Debian bullseye-android-sdk image
 .monado.image.debian:bullseye-android-sdk:
   extends:
+    - .build-rules
     - .monado.variables.debian:bullseye-android-sdk
     - .fdo.suffixed-image@debian # from ci-templates
 
