@@ -77,7 +77,6 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
         return data
     }
 
-
     companion object {
         private const val ActiveRuntimeItemCode = 1
         private const val ActiveRuntimeDirCode = 2
@@ -94,31 +93,16 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
             "/${BrokerContract.BASE_PATH}/#/${BrokerContract.ABI_PATH}/*/${BrokerContract.RUNTIMES_PATH}"
         val activeRuntimeDirPath = "${runtimeBasePath}/${BrokerContract.ActiveRuntime.TABLE_PATH}"
         Log.i(TAG, "activeRuntimeDirPath: $activeRuntimeDirPath")
-        uriMatcher.addURI(
-            authority,
-            activeRuntimeDirPath,
-            ActiveRuntimeDirCode
-        )
-        uriMatcher.addURI(
-            authority,
-            "${activeRuntimeDirPath}/#",
-            ActiveRuntimeItemCode
-        )
+        uriMatcher.addURI(authority, activeRuntimeDirPath, ActiveRuntimeDirCode)
+        uriMatcher.addURI(authority, "${activeRuntimeDirPath}/#", ActiveRuntimeItemCode)
 
         val runtimeFunctionsDirPath = "${runtimeBasePath}/*/${BrokerContract.Functions.TABLE_PATH}"
         Log.i(TAG, "runtimeFunctionsDirPath: $runtimeFunctionsDirPath")
-        uriMatcher.addURI(
-            authority,
-            runtimeFunctionsDirPath,
-            FunctionsDirCode
-        )
-        uriMatcher.addURI(
-            authority,
-            "${runtimeFunctionsDirPath}/#",
-            FunctionsItemCode
-        )
+        uriMatcher.addURI(authority, runtimeFunctionsDirPath, FunctionsDirCode)
+        uriMatcher.addURI(authority, "${runtimeFunctionsDirPath}/#", FunctionsItemCode)
     }
 }
 
 class RuntimeBrokerUriParser : BrokerUriParser(BrokerContract.BrokerType.RuntimeBroker)
+
 class SystemRuntimeBrokerUriParser : BrokerUriParser(BrokerContract.BrokerType.SystemRuntimeBroker)

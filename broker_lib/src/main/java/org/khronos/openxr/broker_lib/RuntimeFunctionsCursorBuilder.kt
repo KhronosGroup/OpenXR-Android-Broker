@@ -4,24 +4,25 @@ package org.khronos.openxr.broker_lib
 
 import android.database.MatrixCursor
 import android.provider.BaseColumns
-import org.khronos.openxr.broker_lib.RuntimeFunctionsCursorBuilder.ColumnFiller
-import org.khronos.openxr.runtime_broker.utils.BrokerContract.Functions.Columns
-import org.khronos.openxr.runtime_broker.utils.RuntimeData
 import java.security.InvalidParameterException
 import java.util.*
 import java.util.stream.Collectors
+import org.khronos.openxr.broker_lib.RuntimeFunctionsCursorBuilder.ColumnFiller
+import org.khronos.openxr.runtime_broker.utils.BrokerContract.Functions.Columns
+import org.khronos.openxr.runtime_broker.utils.RuntimeData
 
 internal class RuntimeFunctionsCursorBuilder(runtime: RuntimeData?, projection: Array<String>) {
     companion object {
         private val columnFillerHashMap = HashMap<String, ColumnFiller?>()
 
         init {
-            columnFillerHashMap[BaseColumns._ID] =
-                ColumnFiller { item: Int, _: Entry -> item }
-            columnFillerHashMap[Columns.FUNCTION_NAME] =
-                ColumnFiller { _: Int, data: Entry -> data.functionName }
-            columnFillerHashMap[Columns.SYMBOL_NAME] =
-                ColumnFiller { _: Int, data: Entry -> data.symbolName }
+            columnFillerHashMap[BaseColumns._ID] = ColumnFiller { item: Int, _: Entry -> item }
+            columnFillerHashMap[Columns.FUNCTION_NAME] = ColumnFiller { _: Int, data: Entry ->
+                data.functionName
+            }
+            columnFillerHashMap[Columns.SYMBOL_NAME] = ColumnFiller { _: Int, data: Entry ->
+                data.symbolName
+            }
         }
     }
 
@@ -55,17 +56,20 @@ internal class RuntimeFunctionsCursorBuilder(runtime: RuntimeData?, projection: 
 
     init {
         if (runtime != null) {
-            functions = runtime.functions
-                .entries
-                .stream()
-                .sorted()
-                .filter { entry: Map.Entry<String?, String?> -> entry.key != null && entry.value != null }
-                .map { entry: Map.Entry<String, String> -> Entry(entry.key, entry.value) }
-                .collect(Collectors.toList())
+            functions =
+                runtime.functions.entries
+                    .stream()
+                    .sorted()
+                    .filter { entry: Map.Entry<String?, String?> ->
+                        entry.key != null && entry.value != null
+                    }
+                    .map { entry: Map.Entry<String, String> -> Entry(entry.key, entry.value) }
+                    .collect(Collectors.toList())
         }
         for (column in projection) {
-            val filler = columnFillerHashMap.getOrDefault(column, null)
-                ?: throw InvalidParameterException("Invalid column name passed: $column")
+            val filler =
+                columnFillerHashMap.getOrDefault(column, null)
+                    ?: throw InvalidParameterException("Invalid column name passed: $column")
             columnFillers.add(filler)
         }
         cursor = MatrixCursor(projection)

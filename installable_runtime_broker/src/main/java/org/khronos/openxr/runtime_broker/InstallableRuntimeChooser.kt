@@ -22,15 +22,16 @@ class InstallableRuntimeChooser : RuntimeChooser {
     /**
      * Get the currently active runtime for a given specification major version.
      *
-     * @param context      a Context to use when searching for runtimes.
+     * @param context a Context to use when searching for runtimes.
      * @param majorVersion a major version number of OpenXR.
      * @return the active runtime, or null if something went wrong or none were found.
      */
     override fun getActiveRuntime(context: Context, majorVersion: Int, abi: String): RuntimeData? {
-        val entryPoint = EntryPointAccessors.fromApplication(
-            context.applicationContext,
-            RepositoryEntryPoint::class.java
-        )
+        val entryPoint =
+            EntryPointAccessors.fromApplication(
+                context.applicationContext,
+                RepositoryEntryPoint::class.java
+            )
 
         val selected = entryPoint.runtimeRepository().getSelectedRuntime()
         return OpenXRLoaderUtils.findOpenXRRuntimes(context, majorVersion, abi)?.find {

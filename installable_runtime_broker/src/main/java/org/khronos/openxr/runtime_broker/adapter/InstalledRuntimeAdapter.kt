@@ -26,23 +26,19 @@ class InstalledRuntimeAdapter :
             oldItem: RuntimeInformation,
             newItem: RuntimeInformation
         ): Boolean {
-            return oldItem.applicationName == newItem.applicationName
-                    && oldItem.majorVersion == newItem.majorVersion
-                    && oldItem.selected == newItem.selected
+            return oldItem.applicationName == newItem.applicationName &&
+                oldItem.majorVersion == newItem.majorVersion &&
+                oldItem.selected == newItem.selected
         }
     }
 
     class TwoLineViewHolder(
         private val binding: ListitemTwoLineBinding,
         private var itemClickListener: OnItemClickListener<RuntimeInformation>? = null
-    ) :
-        RecyclerView.ViewHolder(binding.root) {
+    ) : RecyclerView.ViewHolder(binding.root) {
         init {
             binding.root.setOnClickListener {
-                itemClickListener?.invoke(
-                    binding.runtime!!,
-                    bindingAdapterPosition
-                )
+                itemClickListener?.invoke(binding.runtime!!, bindingAdapterPosition)
             }
         }
 
@@ -56,11 +52,8 @@ class InstalledRuntimeAdapter :
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TwoLineViewHolder {
         return TwoLineViewHolder(
-            ListitemTwoLineBinding.inflate(
-                LayoutInflater.from(parent.context),
-                parent,
-                false
-            ), itemClickListener
+            ListitemTwoLineBinding.inflate(LayoutInflater.from(parent.context), parent, false),
+            itemClickListener
         )
     }
 
@@ -68,5 +61,4 @@ class InstalledRuntimeAdapter :
         val item = getItem(position)
         holder.bind(item)
     }
-
 }
