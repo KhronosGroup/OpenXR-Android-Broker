@@ -24,15 +24,15 @@ make -f .gitlab-ci/ci-scripts.mk
 variables:
   FDO_UPSTREAM_REPO: monado/utilities/openxr-android-broker
 
-.templates_sha: &templates_sha {{fdo_ci_templates_sha}}
-
 include:
-{% for distro in distributions %}
-  # {{ distro.name | capitalize }}
   - project: "freedesktop/ci-templates"
-    ref: *templates_sha
-    file: "/templates/{{distro.name}}.yml"
+    ref: {{fdo_ci_templates_sha}}
+    file:
+{% for distro in distributions %}
+      - "/templates/{{distro.name}}.yml"
 {% endfor %}
+  - local: .gitlab-ci/ci-rules.yml
+
 
 {% for distro in distributions -%} {%- for image in distro.images %}
 
@@ -55,17 +55,15 @@ include:
 {{distro.name}}:{{image.codename}}:container_prep:
   stage: container_prep
   extends:
+    - .container-rules
     - .monado.variables.{{distro.name}}:{{image.codename}}
     - .fdo.container-build@{{distro.name}} # from ci-templates
-  only:
-    changes:
-      - .gitlab-ci/**/*
   variables:
     {# The packages list is actually a mapping, not an array, but the same syntax works. #}
     {# Needed to be a mapping so it could be "merged" #}
     FDO_DISTRIBUTION_PACKAGES: '{{image.packages | sort | join(" ")}}'
 {% if "script" in image %}
-    FDO_DISTRIBUTION_EXEC: 'bash .gitlab-ci/{{image["script"]}}'
+    FDO_DISTRIBUTION_EXEC: 'env FDO_CI_CONCURRENT=${FDO_CI_CONCURRENT} bash .gitlab-ci/{{image["script"]}}'
 {% endif %}
 {% endfor -%} {%- endfor %}
 
@@ -79,6 +77,7 @@ include:
 # Base for using {{ distro.name|capitalize }} {{image.codename}} image
 {{base_job_to_use_image(distro, image)}}:
   extends:
+    - .build-rules
     - .monado.variables.{{distro.name}}:{{image.codename}}
     - .fdo.{{ "suffixed" if "repo_suffix" in image else "distribution" }}-image@{{distro.name}} # from ci-templates
 
