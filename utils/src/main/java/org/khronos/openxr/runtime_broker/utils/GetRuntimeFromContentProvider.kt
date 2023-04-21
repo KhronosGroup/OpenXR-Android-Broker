@@ -57,10 +57,10 @@ fun getRuntimeFromContentProvider(
     if (!cursor.moveToNext()) {
         return null
     }
-    val packageName = cursor.getString(cursor.getColumnIndex(Columns.PACKAGE_NAME))
-    val nativeLibDir = cursor.getString(cursor.getColumnIndex(Columns.NATIVE_LIB_DIR))
-    val soFilename = cursor.getString(cursor.getColumnIndex(Columns.SO_FILENAME))
-    val hasFunctions = cursor.getInt(cursor.getColumnIndex(Columns.HAS_FUNCTIONS))
+    val packageName = cursor.getString(cursor.getColumnIndexOrThrow(Columns.PACKAGE_NAME))
+    val nativeLibDir = cursor.getString(cursor.getColumnIndexOrThrow(Columns.NATIVE_LIB_DIR))
+    val soFilename = cursor.getString(cursor.getColumnIndexOrThrow(Columns.SO_FILENAME))
+    val hasFunctions = cursor.getInt(cursor.getColumnIndexOrThrow(Columns.HAS_FUNCTIONS))
     val functions =
         if (hasFunctions != 0) {
             getRuntimeFunctions(type, context, majorVersion, abi, packageName)

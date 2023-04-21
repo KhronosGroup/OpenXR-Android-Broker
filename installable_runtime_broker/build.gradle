@@ -15,12 +15,14 @@ android {
         ReleaseSigning {
         }
     }
+
+    namespace 'org.khronos.openxr.runtime_broker'
     compileSdkVersion 33
 
     defaultConfig {
         applicationId "org.khronos.openxr.runtime_broker"
         minSdkVersion 26
-        targetSdkVersion 31
+        targetSdk defaultTargetSdkVersion
         versionCode 2
         versionName "0.9"
 
@@ -55,6 +57,7 @@ dependencies {
     implementation "androidx.cardview:cardview:$androidxCardViewVersion"
     implementation "androidx.constraintlayout:constraintlayout:$androidxConstraintLayoutVersion"
     implementation "androidx.core:core-ktx:$androidxCoreVersion"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$androidxLifecycleViewmodelVersion"
     implementation "androidx.navigation:navigation-fragment-ktx:$androidxNavigationVersion"
     implementation "androidx.navigation:navigation-ui-ktx:$androidxNavigationVersion"
     implementation "androidx.preference:preference-ktx:$androidxPreferenceVersion"
@@ -62,11 +65,12 @@ dependencies {
     implementation "com.google.android.material:material:$materialVersion"
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlinVersion"
     implementation "com.google.dagger:hilt-android:$hiltVersion"
-    implementation "com.mikepenz:aboutlibraries-core:${latestAboutLibsRelease}"
-    implementation "com.mikepenz:aboutlibraries:${latestAboutLibsRelease}"
+    implementation "com.mikepenz:aboutlibraries-core:$aboutLibrariesVersion"
+    implementation "com.mikepenz:aboutlibraries:$aboutLibrariesVersion"
     implementation project(':broker_lib')
     implementation project(':utils')
-    kapt("com.google.dagger:hilt-android-compiler:$hiltVersion")
+
+    kapt "com.google.dagger:hilt-android-compiler:$hiltVersion"
 }
 
 spotless {

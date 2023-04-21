@@ -7,12 +7,13 @@ plugins {
 }
 
 android {
+    namespace 'org.khronos.openxr.sampleclient'
     compileSdkVersion 33
 
     defaultConfig {
         applicationId "org.khronos.openxr.sampleclient"
         minSdkVersion 24
-        targetSdkVersion 31
+        targetSdk defaultTargetSdkVersion
         versionCode 1
         versionName "1.0"
 

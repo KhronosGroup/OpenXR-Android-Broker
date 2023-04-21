@@ -1,4 +1,4 @@
-// Copyright 2020-2021, Collabora, Ltd.
+// Copyright 2020-2023, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 
 
@@ -7,12 +7,13 @@ plugins {
 }
 
 android {
+    namespace 'org.khronos.openxr.nativesampleclient'
     compileSdkVersion 33
 
     defaultConfig {
         applicationId "org.khronos.openxr.nativesampleclient"
-        minSdkVersion 24
-        targetSdkVersion 31
+        minSdkVersion 26
+        targetSdk defaultTargetSdkVersion
         versionCode 1
         versionName "1.0"
 

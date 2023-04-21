@@ -24,6 +24,7 @@ class InstallableRuntimeChooser : RuntimeChooser {
      *
      * @param context a Context to use when searching for runtimes.
      * @param majorVersion a major version number of OpenXR.
+     * @param abi the ABI to request
      * @return the active runtime, or null if something went wrong or none were found.
      */
     override fun getActiveRuntime(context: Context, majorVersion: Int, abi: String): RuntimeData? {

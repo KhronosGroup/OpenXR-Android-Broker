@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="org.khronos.openxr.nativesampleclient">
+    xmlns:tools="http://schemas.android.com/tools">
     <!--
-        Copyright 2020-2021, Collabora, Ltd.
+        Copyright 2020-2023, Collabora, Ltd.
         SPDX-License-Identifier: BSL-1.0
     -->
 
@@ -22,7 +21,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.OpenXRRuntimeBroker">
-        <activity android:name=".MainActivity" android:exported="true">
+        <activity android:name=".MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

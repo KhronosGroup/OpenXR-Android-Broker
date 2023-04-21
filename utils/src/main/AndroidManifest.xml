@@ -1,8 +1,7 @@
 <!--suppress XmlUnusedNamespaceDeclaration -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.khronos.openxr.runtime_broker.utils">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!--
-        Copyright 2020-2021, Collabora, Ltd.
+        Copyright 2020-2023, Collabora, Ltd.
         SPDX-License-Identifier: BSL-1.0
     -->
 

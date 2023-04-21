@@ -8,14 +8,16 @@ plugins {
 }
 
 android {
-    compileSdkVersion 33
 
+    compileSdkVersion 33
+    namespace 'org.khronos.openxr.broker_lib'
     defaultConfig {
         minSdkVersion 24
-        targetSdkVersion 31
+        targetSdk defaultTargetSdkVersion
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+    namespace 'org.khronos.openxr.broker_lib'
 
     buildTypes {
         release {
@@ -36,13 +38,13 @@ android {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
-    implementation 'androidx.core:core-ktx:1.6.0'
+    implementation "androidx.core:core-ktx:$androidxCoreVersion"
     api project(':utils')
 
-    androidTestImplementation 'androidx.test:core:1.4.0'
-    androidTestImplementation 'androidx.test:runner:1.4.0'
-    androidTestImplementation 'androidx.test:rules:1.4.0'
-    androidTestImplementation 'androidx.test.ext:truth:1.4.0'
+    androidTestImplementation "androidx.test:core:$androidxTestVersion"
+    androidTestImplementation "androidx.test:runner:$androidxTestVersion"
+    androidTestImplementation "androidx.test:rules:$androidxTestVersion"
+    androidTestImplementation "androidx.test.ext:truth:$androidxTestVersion"
     androidTestImplementation 'com.google.truth:truth:1.1.3'
 }
 

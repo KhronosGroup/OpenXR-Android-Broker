@@ -4,26 +4,30 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
     ext {
-        kotlinVersion = '1.7.10'
-        gradlePluginVersion = '7.3.1'
-        desugarVersion = "1.1.1"
+        defaultTargetSdkVersion = 31
 
-        androidxAnnotationVersion = "1.1.0"
-        androidxAppCompatVersion = "1.3.1"
+        kotlinVersion = '1.8.10'
+        gradlePluginVersion = '7.4.1'
+        desugarVersion = '1.1.5'
+
+        androidxAnnotationVersion = '1.5.0'
+        androidxAppCompatVersion = '1.4.2'
         androidxCardViewVersion = '1.0.0'
         androidxConstraintLayoutVersion = '2.1.4'
-        androidxCoreVersion = "1.6.0"
+        androidxCoreVersion = '1.9.0'
+        androidxLifecycleViewmodelVersion = '2.4.0'
         androidxNavigationVersion = '2.5.3'
         androidxPreferenceVersion = '1.2.0'
         androidxRecyclerViewVersion = '1.2.1'
+        androidxTestVersion = '1.4.0'
 
-        materialVersion = '1.4.0'
+        materialVersion = '1.5.0'
         hiltVersion = '2.45'
-        latestAboutLibsRelease = "8.9.4"
+        aboutLibrariesVersion = '8.9.4'
     }
     dependencies {
         classpath "com.google.dagger:hilt-android-gradle-plugin:$hiltVersion"
-        classpath "com.mikepenz.aboutlibraries.plugin:aboutlibraries-plugin:${latestAboutLibsRelease}"
+        classpath "com.mikepenz.aboutlibraries.plugin:aboutlibraries-plugin:$aboutLibrariesVersion"
     }
 }
 

@@ -38,7 +38,7 @@ class RuntimeChooserFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         setHasOptionsMenu(true)
         _binding = FragmentRuntimeChooserBinding.inflate(inflater, container, false)
         return binding.root
@@ -67,10 +67,9 @@ class RuntimeChooserFragment : Fragment() {
         )
         binding.runtimeList.adapter = adapter
 
-        runtimeViewModel.runtimes.observe(
-            viewLifecycleOwner,
-            { runtimes -> adapter.submitList(runtimes) }
-        )
+        runtimeViewModel.runtimes.observe(viewLifecycleOwner) { runtimes ->
+            adapter.submitList(runtimes)
+        }
         runtimeViewModel.load()
     }
 
@@ -90,10 +89,12 @@ class RuntimeChooserFragment : Fragment() {
         activity.supportActionBar?.title = title
     }
 
+    @Deprecated("Deprecated in Java")
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         inflater.inflate(R.menu.menu_runtime_chooser, menu)
     }
 
+    @Deprecated("Deprecated in Java")
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.about -> {
