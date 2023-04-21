@@ -5,5 +5,4 @@ package org.khronos.openxr.runtime_broker
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
 
-@HiltAndroidApp
-class InstallableRuntimeBrokerApplication : Application()
+@HiltAndroidApp class InstallableRuntimeBrokerApplication : Application()

@@ -5,10 +5,9 @@ package org.khronos.openxr.runtime_broker.data
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
-import org.khronos.openxr.broker_lib.OpenXRLoaderUtils
-import org.khronos.openxr.runtime_broker.BuildConfig
-import org.khronos.openxr.runtime_broker.utils.RuntimeData
 import javax.inject.Inject
+import org.khronos.openxr.broker_lib.OpenXRLoaderUtils
+import org.khronos.openxr.runtime_broker.utils.RuntimeData
 
 class RuntimeRepositoryImpl @Inject constructor(private val context: Context) : RuntimeRepository {
     override fun getInstalledRuntimes(): List<RuntimeInformation> {
@@ -20,14 +19,19 @@ class RuntimeRepositoryImpl @Inject constructor(private val context: Context) : 
             }
 
             // Sorted by version then last update time
-            runtimeInfoList.sortWith(compareByDescending<RuntimeInformation> { it.majorVersion }.thenByDescending { it.lastUpdateTime })
+            runtimeInfoList.sortWith(
+                compareByDescending<RuntimeInformation> { it.majorVersion }
+                    .thenByDescending { it.lastUpdateTime }
+            )
             runtimeInfoList
         } else listOf()
     }
 
     private fun RuntimeData.toRuntimeInformation(context: Context): RuntimeInformation {
-        val applicationName = context.packageManager.getApplicationInfo(packageName, 0)
-            .let { info -> context.packageManager.getApplicationLabel(info) }
+        val applicationName =
+            context.packageManager.getApplicationInfo(packageName, 0).let { info ->
+                context.packageManager.getApplicationLabel(info)
+            }
         val icon = context.packageManager.getApplicationIcon(packageName)
         val packageInfo = context.packageManager.getPackageInfo(packageName, 0)
 

@@ -16,4 +16,5 @@ data class RuntimeInformation(
     var selected: Boolean
 )
 
-fun RuntimeInformation.lastUpdatedDate(): String = DateFormat.getDateInstance().format(Date(lastUpdateTime));
+fun RuntimeInformation.lastUpdatedDate(): String =
+    DateFormat.getDateInstance().format(Date(lastUpdateTime))

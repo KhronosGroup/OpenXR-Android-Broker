@@ -27,14 +27,17 @@ class RuntimeChooserFragment : Fragment() {
 
     // This property is only valid between onCreateView and
     // onDestroyView.
-    private val binding get() = _binding!!
+    private val binding
+        get() = _binding!!
 
     private val runtimeViewModel: InstalledRuntimeViewModel by viewModels()
 
     private lateinit var adapter: InstalledRuntimeAdapter
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
     ): View? {
         setHasOptionsMenu(true)
         _binding = FragmentRuntimeChooserBinding.inflate(inflater, container, false)
@@ -60,16 +63,14 @@ class RuntimeChooserFragment : Fragment() {
         val layoutManager = LinearLayoutManager(requireContext())
         binding.runtimeList.layoutManager = layoutManager
         binding.runtimeList.addItemDecoration(
-            DividerItemDecoration(
-                requireContext(),
-                layoutManager.orientation
-            )
+            DividerItemDecoration(requireContext(), layoutManager.orientation)
         )
         binding.runtimeList.adapter = adapter
 
-        runtimeViewModel.runtimes.observe(viewLifecycleOwner, { runtimes ->
-            adapter.submitList(runtimes)
-        })
+        runtimeViewModel.runtimes.observe(
+            viewLifecycleOwner,
+            { runtimes -> adapter.submitList(runtimes) }
+        )
         runtimeViewModel.load()
     }
 

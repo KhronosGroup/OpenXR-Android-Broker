@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: BSL-1.0
 package org.khronos.openxr.runtime_broker.data
 
-/**
- * Interface definition for query/update runtime information.
- */
+/** Interface definition for query/update runtime information. */
 interface RuntimeRepository {
     /**
      * Get installed runtimes.
@@ -34,5 +32,4 @@ interface RuntimeRepository {
      * @param packageName Package name of selected runtime.
      */
     fun updateRuntimeSelection(packageName: String, selected: Boolean)
-
 }

@@ -21,14 +21,18 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
         TextView systemTextView = findViewById(R.id.systemTextBox);
-        populateTextBox(systemTextView, BrokerContract.BrokerType.SystemRuntimeBroker, "System Broker: ");
+        populateTextBox(
+                systemTextView, BrokerContract.BrokerType.SystemRuntimeBroker, "System Broker: ");
         TextView installableTextView = findViewById(R.id.installableTextBox);
-        populateTextBox(installableTextView, BrokerContract.BrokerType.RuntimeBroker, "Installable Broker: ");
+        populateTextBox(
+                installableTextView,
+                BrokerContract.BrokerType.RuntimeBroker,
+                "Installable Broker: ");
     }
 
-    private void populateTextBox(TextView textView, BrokerContract.BrokerType brokerType, String prefix) {
+    private void populateTextBox(
+            TextView textView, BrokerContract.BrokerType brokerType, String prefix) {
         String msg;
         try {
             msg = prefix + lookUpRuntime(brokerType);
@@ -42,27 +46,18 @@ public class MainActivity extends AppCompatActivity {
         textView.setText(msg);
     }
 
-    /**
-     * This is essentially what the loader would do to find a runtime.
-     */
-    @NonNull
-    private String lookUpRuntime(BrokerContract.BrokerType brokerType) {
-        final String[] projection = new String[]{
-                BrokerContract.ActiveRuntime.Columns._ID,
-                BrokerContract.ActiveRuntime.Columns.PACKAGE_NAME,
-                BrokerContract.ActiveRuntime.Columns.SO_FILENAME,
-                BrokerContract.ActiveRuntime.Columns.HAS_FUNCTIONS,
-        };
-        Uri uri =
-                BrokerContract.ActiveRuntime.makeContentUri(
-                        brokerType,
-                        1, null);
+    /** This is essentially what the loader would do to find a runtime. */
+    @NonNull private String lookUpRuntime(BrokerContract.BrokerType brokerType) {
+        final String[] projection =
+                new String[] {
+                    BrokerContract.ActiveRuntime.Columns._ID,
+                    BrokerContract.ActiveRuntime.Columns.PACKAGE_NAME,
+                    BrokerContract.ActiveRuntime.Columns.SO_FILENAME,
+                    BrokerContract.ActiveRuntime.Columns.HAS_FUNCTIONS,
+                };
+        Uri uri = BrokerContract.ActiveRuntime.makeContentUri(brokerType, 1, null);
         Log.d(TAG, String.format("URI: %s", uri));
-        Cursor cursor = getContentResolver().query(uri,
-                projection,
-                null,
-                null,
-                null);
+        Cursor cursor = getContentResolver().query(uri, projection, null, null, null);
 
         if (cursor == null) {
             return "Null cursor!";
@@ -73,11 +68,18 @@ public class MainActivity extends AppCompatActivity {
         }
         cursor.moveToFirst();
 
-        String result = String.format("Found runtime so %s in package %s - has_functions = %d",
-                cursor.getString(cursor.getColumnIndex(BrokerContract.ActiveRuntime.Columns.SO_FILENAME)),
-                cursor.getString(cursor.getColumnIndex(BrokerContract.ActiveRuntime.Columns.PACKAGE_NAME)),
-                cursor.getInt(cursor.getColumnIndex(BrokerContract.ActiveRuntime.Columns.HAS_FUNCTIONS))
-        );
+        String result =
+                String.format(
+                        "Found runtime so %s in package %s - has_functions = %d",
+                        cursor.getString(
+                                cursor.getColumnIndex(
+                                        BrokerContract.ActiveRuntime.Columns.SO_FILENAME)),
+                        cursor.getString(
+                                cursor.getColumnIndex(
+                                        BrokerContract.ActiveRuntime.Columns.PACKAGE_NAME)),
+                        cursor.getInt(
+                                cursor.getColumnIndex(
+                                        BrokerContract.ActiveRuntime.Columns.HAS_FUNCTIONS)));
         cursor.close();
         return result;
     }

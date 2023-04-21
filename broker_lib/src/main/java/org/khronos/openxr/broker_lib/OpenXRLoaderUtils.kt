@@ -11,12 +11,11 @@ import android.content.pm.PackageManager
 import android.util.Log
 import androidx.annotation.Keep
 import androidx.annotation.NonNull
-import org.khronos.openxr.runtime_broker.utils.RuntimeData
 import java.util.*
+import org.khronos.openxr.runtime_broker.utils.RuntimeData
 
 /**
  * Helper utilities for finding OpenXR runtimes.
- *
  *
  * You probably want to add the following to your manifest if you use this, for Android 11+
  * compatibility:
@@ -25,7 +24,7 @@ import java.util.*
  * <action android:name="org.khronos.openxr.OpenXRRuntimeService" />
  * </intent>
  * </queries>
-`</pre> *
+ * `</pre>
  */
 object OpenXRLoaderUtils {
     private const val TAG = "OpenXRLoaderUtils"
@@ -36,7 +35,7 @@ object OpenXRLoaderUtils {
      *
      * @param context the Context to use to perform the lookup.
      * @return A list of the RuntimeData corresponding to the runtimes, or null if there are no
-     * OpenXR runtimes.
+     *   OpenXR runtimes.
      */
     fun findOpenXRRuntimes(context: Context): MutableList<RuntimeData>? {
         return findOpenXRRuntimes(context, "")
@@ -47,15 +46,16 @@ object OpenXRLoaderUtils {
      *
      * @param context the Context to use to perform the lookup.
      * @return A list of the RuntimeData corresponding to the runtimes, or null if there are no
-     * OpenXR runtimes.
+     *   OpenXR runtimes.
      */
     fun findOpenXRRuntimes(context: Context, @NonNull abi: String): MutableList<RuntimeData>? {
         val packageManager = context.packageManager
         val intent = Intent(serviceName)
-        val resolutions = packageManager.queryIntentServices(
-            intent,
-            PackageManager.GET_META_DATA + PackageManager.GET_SHARED_LIBRARY_FILES
-        )
+        val resolutions =
+            packageManager.queryIntentServices(
+                intent,
+                PackageManager.GET_META_DATA + PackageManager.GET_SHARED_LIBRARY_FILES
+            )
         if (resolutions.size == 0) {
             Log.w(TAG, "got no services for our intent.")
             return null
@@ -63,16 +63,19 @@ object OpenXRLoaderUtils {
         val runtimes = ArrayList<RuntimeData>()
         for (resolveInfo in resolutions) {
             Log.i(
-                TAG, "Considering intent service resolution: " +
-                        resolveInfo.serviceInfo.applicationInfo.packageName
+                TAG,
+                "Considering intent service resolution: " +
+                    resolveInfo.serviceInfo.applicationInfo.packageName
             )
             val runtimeData = RuntimeData.fromIntentResolveInfo(resolveInfo, abi)
             runtimeData ?: continue
             Log.i(
-                TAG, String.format(
+                TAG,
+                String.format(
                     "Runtime SO for %s is '%s', OpenXR major version %d",
                     resolveInfo.serviceInfo.applicationInfo.packageName,
-                    runtimeData.soFilename, runtimeData.majorVersion
+                    runtimeData.soFilename,
+                    runtimeData.majorVersion
                 )
             )
             runtimes.add(runtimeData)
@@ -87,10 +90,10 @@ object OpenXRLoaderUtils {
     /**
      * Find all installed OpenXR runtimes, even inactive ones, of a given major version.
      *
-     * @param context      the Context to use to perform the lookup.
+     * @param context the Context to use to perform the lookup.
      * @param majorVersion the OpenXR major version to find
      * @return A list of the ResolveInfo corresponding to the runtimes, or null if there are no
-     * OpenXR runtimes of the given version.
+     *   OpenXR runtimes of the given version.
      */
     @Keep
     fun findOpenXRRuntimes(
@@ -106,5 +109,4 @@ object OpenXRLoaderUtils {
         }
         return runtimes
     }
-
 }

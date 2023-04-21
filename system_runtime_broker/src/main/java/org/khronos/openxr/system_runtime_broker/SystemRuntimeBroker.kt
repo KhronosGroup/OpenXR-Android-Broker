@@ -8,8 +8,8 @@ import org.khronos.openxr.broker_lib.SystemRuntimeBrokerUriParser
 import org.khronos.openxr.runtime_broker.utils.RuntimeChooser
 
 /**
- * The bulk of the Runtime Broker logic is in the base class,
- * with behavior customized by the runtimeChooser specified here.
+ * The bulk of the Runtime Broker logic is in the base class, with behavior customized by the
+ * runtimeChooser specified here.
  */
 class SystemRuntimeBroker : AbstractRuntimeBroker() {
     override val runtimeChooser: RuntimeChooser = SystemRuntimeChooser()
