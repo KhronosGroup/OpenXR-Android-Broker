@@ -31,9 +31,9 @@
     <application
         android:name=".InstallableRuntimeBrokerApplication"
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="${appIcon}"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="${appIconRound}"
         android:supportsRtl="true"
         tools:ignore="AllowBackup">
         <activity

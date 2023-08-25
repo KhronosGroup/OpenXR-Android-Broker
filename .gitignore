@@ -3,6 +3,11 @@
 # SPDX-License-Identifier: CC0-1.0
 # From https://github.com/github/gitignore/blob/218a941be92679ce67d0484547e3e142b2f5f6f0/Android.gitignore
 
+# Trademark assets for official builds, must not be checked in to this tree.
+installable_runtime_broker/src/release/
+installable_runtime_broker/src/official/
+
+
 # Built application files
 *.apk
 *.aar
