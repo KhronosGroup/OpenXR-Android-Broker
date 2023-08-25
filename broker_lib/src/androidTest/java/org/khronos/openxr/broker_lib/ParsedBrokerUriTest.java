@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: BSL-1.0
 package org.khronos.openxr.broker_lib;
 
+import static com.google.common.truth.Truth.assertThat;
+
 import android.net.Uri;
 
 import androidx.annotation.NonNull;
@@ -11,25 +13,20 @@ import com.google.common.truth.Truth;
 import org.junit.Test;
 import org.khronos.openxr.runtime_broker.utils.BrokerContract;
 
-import static com.google.common.truth.Truth.assertThat;
-
-
 public class ParsedBrokerUriTest {
 
     private static final int majorVer = 1;
     private static final String packageName = "org.khronos.example";
-
 
     @Test
     public void parse() {
         // Check the active runtime URIs
         {
             BrokerUriParser parser = new RuntimeBrokerUriParser();
-            Uri activeRuntimeItemUri = BrokerContract.ActiveRuntime.makeContentUri(
-                    BrokerContract.BrokerType.RuntimeBroker,
-                    majorVer, null);
-            Truth.assertThat(parser.parse(activeRuntimeItemUri))
-                    .isNotNull();
+            Uri activeRuntimeItemUri =
+                    BrokerContract.ActiveRuntime.makeContentUri(
+                            BrokerContract.BrokerType.RuntimeBroker, majorVer, null);
+            Truth.assertThat(parser.parse(activeRuntimeItemUri)).isNotNull();
             ParsedBrokerUri activeRuntimeItem = parser.parse(activeRuntimeItemUri);
             assertThat(activeRuntimeItem).isNotNull();
             assertThat(activeRuntimeItem.isDir()).isFalse();
@@ -45,11 +42,10 @@ public class ParsedBrokerUriTest {
         // Check the functions URIs
         {
             BrokerUriParser parser = new RuntimeBrokerUriParser();
-            Uri functionsDirUri = BrokerContract.Functions.makeContentUri(
-                    BrokerContract.BrokerType.RuntimeBroker,
-                    majorVer, packageName, null);
-            Truth.assertThat(parser.parse(functionsDirUri))
-                    .isNotNull();
+            Uri functionsDirUri =
+                    BrokerContract.Functions.makeContentUri(
+                            BrokerContract.BrokerType.RuntimeBroker, majorVer, packageName, null);
+            Truth.assertThat(parser.parse(functionsDirUri)).isNotNull();
             ParsedBrokerUri functionsDir = parser.parse(functionsDirUri);
             assertThat(functionsDir).isNotNull();
             assertThat(functionsDir.isDir()).isTrue();
@@ -57,8 +53,7 @@ public class ParsedBrokerUriTest {
             assertContents(functionsDir);
 
             // make sure we check that the authority matters.
-            Truth.assertThat((new SystemRuntimeBrokerUriParser()).parse(functionsDirUri))
-                    .isNull();
+            Truth.assertThat((new SystemRuntimeBrokerUriParser()).parse(functionsDirUri)).isNull();
         }
     }
 

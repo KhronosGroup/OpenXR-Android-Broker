@@ -50,16 +50,14 @@ dependencies {
 
 spotless {
     java {
-        target 'src/main/java/**/*.java'
-        // apply a specific flavor of google-java-format.
+        target 'src/*/java/**/*.java'
         googleJavaFormat('1.17.0').aosp().reflowLongStrings()
         // fix formatting of type annotations.
         formatAnnotations()
     }
 
     kotlin {
-        target 'src/main/java/**/*.kt'
-        // Use ktfmt(https://github.com/facebook/ktfmt) as the default Kotlin formatter.
+        target 'src/*/java/**/*.kt'
         ktfmt('0.43').kotlinlangStyle()
     }
 }
