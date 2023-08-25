@@ -11,17 +11,12 @@ plugins {
 }
 
 android {
-    signingConfigs {
-        ReleaseSigning {
-        }
-    }
-
     namespace 'org.khronos.openxr.runtime_broker'
     compileSdkVersion 33
 
     defaultConfig {
         applicationId "org.khronos.openxr.runtime_broker"
-        minSdkVersion 26
+        minSdk 24
         targetSdk defaultTargetSdkVersion
         versionCode 2
         versionName "0.9"
