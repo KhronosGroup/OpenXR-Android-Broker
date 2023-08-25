@@ -52,4 +52,13 @@ spotless {
         indentWithSpaces(4)
         endWithNewline()
     }
+
+    predeclareDeps()
+}
+
+spotlessPredeclare {
+    // apply a specific flavor of google-java-format.
+    java { googleJavaFormat('1.17.0') }
+    // Use ktfmt(https://github.com/facebook/ktfmt) as the default Kotlin formatter.
+    kotlin { ktfmt('0.43') }
 }
