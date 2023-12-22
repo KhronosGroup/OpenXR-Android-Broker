@@ -4,30 +4,30 @@
 # Please run the following from the repo root after modifying this file:
 #   make -f .gitlab-ci/ci-scripts.mk
 
-fdo_ci_templates_sha: 976b2e1ed25998fe36f90fc8bb72fe2acbab405b
+fdo_ci_templates_sha: 185ede0e9b9b1924b92306ab8b882a6294e92613
 
 # The distributions we'll make an image for
 distributions:
   - name: debian
     images:
       # This contains the android SDK in it...
-      - codename: bullseye-android-sdk
-        distro_version: bullseye
+      - codename: android-sdk
+        distro_version: bookworm
         repo_suffix: android
         script: android_container_prep.sh
-        tag: "2023-02-08.0"
+        tag: "2023-12-22.0"
         # This must match compileSdkVersion in the various build.gradle
         android_compile_sdk: 33
         # This is implied to match the compile SDK?
         android_build_tools: 33.0.1
         # look up on https://developer.android.com/studio/index.html#downloads when updating other versions
-        android_cli_tools: 9477386
+        android_cli_tools: 10406996
         # Version of CMake to install via sdkmanager
         android_cmake: 3.22.1
 
-        # Version and release of the NDK to install (should match)
+        # Version of the NDK to install
+        # now installed through SDK Manager
         android_ndk: 25.2.9519653
-        android_ndk_release: r25c
 
         packages:
           git:
@@ -40,3 +40,4 @@ distributions:
           ca-certificates:
           glslang-tools:
           default-jdk-headless:
+          gpg:

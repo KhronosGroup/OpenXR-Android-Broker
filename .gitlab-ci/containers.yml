@@ -11,41 +11,41 @@ variables:
 
 include:
   - project: "freedesktop/ci-templates"
-    ref: 976b2e1ed25998fe36f90fc8bb72fe2acbab405b
+    ref: 185ede0e9b9b1924b92306ab8b882a6294e92613
     file:
       - "/templates/debian.yml"
   - local: .gitlab-ci/ci-rules.yml
 
 
 
-# Variables for build and usage of Debian bullseye-android-sdk image
-.monado.variables.debian:bullseye-android-sdk:
+# Variables for build and usage of Debian android-sdk image
+.monado.variables.debian:android-sdk:
   variables:
-    FDO_DISTRIBUTION_VERSION: "bullseye"
-    FDO_DISTRIBUTION_TAG: "2023-02-08.0"
+    FDO_DISTRIBUTION_VERSION: "bookworm"
+    FDO_DISTRIBUTION_TAG: "2023-12-22.0"
     FDO_REPO_SUFFIX: android
 
 ###
 # Container prep jobs
-# Make Debian bullseye-android-sdk image
-debian:bullseye-android-sdk:container_prep:
+# Make Debian android-sdk image
+debian:android-sdk:container_prep:
   stage: container_prep
   extends:
     - .container-rules
-    - .monado.variables.debian:bullseye-android-sdk
+    - .monado.variables.debian:android-sdk
     - .fdo.container-build@debian # from ci-templates
   variables:
-    FDO_DISTRIBUTION_PACKAGES: 'ca-certificates cmake default-jdk-headless git glslang-tools ninja-build pkg-config python3 unzip wget'
+    FDO_DISTRIBUTION_PACKAGES: 'ca-certificates cmake default-jdk-headless git glslang-tools gpg ninja-build pkg-config python3 unzip wget'
     FDO_DISTRIBUTION_EXEC: 'env FDO_CI_CONCURRENT=${FDO_CI_CONCURRENT} bash .gitlab-ci/android_container_prep.sh'
 
 ###
 # Container usage base jobs
 
-# Base for using Debian bullseye-android-sdk image
-.monado.image.debian:bullseye-android-sdk:
+# Base for using Debian android-sdk image
+.monado.image.debian:android-sdk:
   extends:
     - .build-rules
-    - .monado.variables.debian:bullseye-android-sdk
+    - .monado.variables.debian:android-sdk
     - .fdo.suffixed-image@debian # from ci-templates
 
   before_script:
