@@ -4,7 +4,7 @@
 """Configuration for "copybara" <https://github.com/google/copybara> to update vendored source"""
 
 gitlab_url = "git@gitlab.freedesktop.org:ryan.pavlik/openxr-android-broker.git"
-author = "Ryan Pavlik <ryan.pavlik@collabora.com>"
+author = "Rylie Pavlik <rylie.pavlik@collabora.com>"
 
 # update-jnipp: Update jnipp
 core.workflow(
