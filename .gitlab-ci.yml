@@ -11,6 +11,7 @@ workflow:
 stages:
   - container_prep
   - build
+  - deploy
 
 include: ".gitlab-ci/containers.yml"
 
@@ -40,3 +41,21 @@ android:build:
      - installable_runtime_broker/build/outputs/apk/debug/installable_runtime_broker-debug.apk
      - installable_runtime_broker/build/outputs/apk/release/installable_runtime_broker-release-unsigned.apk
      - installable_runtime_broker/build/outputs/bundle/release/installable_runtime_broker-release.aab
+
+# Do the build for releases
+release:build:
+  stage: deploy
+  extends: .monado.image.debian:android-sdk
+  environment:
+    name: staging
+  # only run this on tags
+  rules:
+    - if: '$CI_PROJECT_NAMESPACE == "monado/utilities" && $CI_COMMIT_TAG =~ /^release-[.0-9]+.*$/'
+  script:
+    - .gitlab-ci/get-official-assets.sh
+    - ./build-release-artifacts.sh
+    - rm -rf installable_runtime_broker/src/official
+  artifacts:
+   paths:
+     - installable_runtime_broker/build/outputs/apk/official/release/installable_runtime_broker-official-release-unsigned.apk
+     - installable_runtime_broker/build/outputs/bundle/officialRelease/installable_runtime_broker-official-release.aab
