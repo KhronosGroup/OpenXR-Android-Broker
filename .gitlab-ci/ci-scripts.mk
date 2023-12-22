@@ -7,7 +7,6 @@
 # These also all have their template named the same with a .jinja suffix in the template subdir.
 FILES_IN_SUBDIR := \
 	.gitlab-ci/install-android-sdk.sh \
-	.gitlab-ci/install-ndk.sh \
 	.gitlab-ci/containers.yml \
 
 CONFIG_FILE := .gitlab-ci/config.yml

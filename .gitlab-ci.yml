@@ -27,7 +27,7 @@ reuse:
 # Do the build
 android:build:
   stage: build
-  extends: .monado.image.debian:bullseye-android-sdk
+  extends: .monado.image.debian:android-sdk
   script:
     - ./gradlew clean
     - ./gradlew assembleDebug
