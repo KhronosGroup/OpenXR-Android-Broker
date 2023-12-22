@@ -5,6 +5,7 @@
 buildscript {
     ext {
         defaultTargetSdkVersion = 33
+        defaultBuildToolsVersion = "33.0.2"
 
         kotlinVersion = '1.8.10'
         gradlePluginVersion = '7.4.1'
