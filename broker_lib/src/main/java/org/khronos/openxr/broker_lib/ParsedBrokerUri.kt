@@ -32,6 +32,7 @@ class ParsedBrokerUri {
     @JvmField var row: Int? = null
 
     /** True if the URI is for the directory, and not just a single row. */
+    @Suppress("BooleanMethodIsAlwaysInverted")
     val isDir: Boolean
         get() = row == null
 }

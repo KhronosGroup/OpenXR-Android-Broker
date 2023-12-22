@@ -11,17 +11,12 @@ plugins {
 }
 
 android {
-    signingConfigs {
-        ReleaseSigning {
-        }
-    }
-
     namespace 'org.khronos.openxr.runtime_broker'
     compileSdkVersion 33
 
     defaultConfig {
         applicationId "org.khronos.openxr.runtime_broker"
-        minSdkVersion 26
+        minSdk 24
         targetSdk defaultTargetSdkVersion
         versionCode 2
         versionName "0.9"
@@ -77,7 +72,7 @@ spotless {
     java {
         target 'src/main/java/**/*.java'
         // apply a specific flavor of google-java-format.
-        googleJavaFormat('1.8').aosp().reflowLongStrings()
+        googleJavaFormat('1.17.0').aosp().reflowLongStrings()
         // fix formatting of type annotations.
         formatAnnotations()
     }

@@ -26,14 +26,13 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
         TextView textView = findViewById(R.id.textBox);
         String msg;
         try {
             msg = getRuntime(this);
         } catch (Exception e) {
             msg = "Caught exception: " + e;
-            Log.w(TAG, "Exception!", e);
+            Log.w(TAG, String.format("Exception! %s", msg), e);
             return;
         }
         if (msg == null) {
