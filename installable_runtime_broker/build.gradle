@@ -19,16 +19,29 @@ android {
         applicationId "org.khronos.openxr.runtime_broker"
         minSdk 24
         targetSdk defaultTargetSdkVersion
-        versionCode 2
-        versionName "0.9"
+        versionCode 3
+        versionName "0.9.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders = [
+                appIcon     : "@mipmap/ic_launcher",
+                appIconRound: "@mipmap/ic_launcher_round",
+        ]
     }
+    flavorDimensions "version"
 
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    productFlavors {
+        dev {
+            versionNameSuffix "-dev"
+        }
+        official {
+
         }
     }
     compileOptions {
@@ -44,6 +57,9 @@ android {
     }
     kotlinOptions {
         jvmTarget = '1.8'
+    }
+    dependenciesInfo {
+        includeInApk false
     }
 }
 
@@ -83,4 +99,12 @@ spotless {
         // Use ktfmt(https://github.com/facebook/ktfmt) as the default Kotlin formatter.
         ktfmt('0.43').kotlinlangStyle()
     }
+}
+
+if (project.file("src/official/res/drawable/ic_launcher_foreground_trademark.xml").exists()) {
+    println("Found trademark assets, will use them for 'official' flavor builds of installable broker")
+    android.productFlavors.official.manifestPlaceholders = [
+            appIcon     : "@mipmap/ic_launcher_trademark",
+            appIconRound: "@mipmap/ic_launcher_trademark_round",
+    ]
 }

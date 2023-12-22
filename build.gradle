@@ -16,9 +16,9 @@ buildscript {
         androidxCardViewVersion = '1.0.0'
         androidxConstraintLayoutVersion = '2.1.4'
         androidxCoreVersion = '1.9.0'
-        androidxLifecycleViewmodelVersion = '2.4.0'
+        androidxLifecycleViewmodelVersion = '2.4.1'
         androidxNavigationVersion = '2.5.3'
-        androidxPreferenceVersion = '1.2.0'
+        androidxPreferenceVersion = '1.2.1'
         androidxRecyclerViewVersion = '1.2.1'
         androidxTestVersion = '1.4.0'
 
