@@ -9,6 +9,7 @@ plugins {
 android {
     namespace 'org.khronos.openxr.nativesampleclient'
     compileSdkVersion 33
+    ndkVersion = '25.2.9519653'
 
     defaultConfig {
         applicationId "org.khronos.openxr.nativesampleclient"
