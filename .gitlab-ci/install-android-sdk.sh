@@ -44,7 +44,3 @@ echo y | $SDKMANAGER "ndk;${ANDROID_NDK}" >> /dev/null
 echo "Installing Android CMake ${ANDROID_CMAKE}"
 echo y | $SDKMANAGER "cmake;${ANDROID_CMAKE}" >> /dev/null
 
-set +o pipefail
-yes | $SDKMANAGER --licenses
-set -o pipefail
-
