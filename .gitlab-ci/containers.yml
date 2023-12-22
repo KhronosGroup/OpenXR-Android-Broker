@@ -22,7 +22,7 @@ include:
 .monado.variables.debian:android-sdk:
   variables:
     FDO_DISTRIBUTION_VERSION: "bookworm"
-    FDO_DISTRIBUTION_TAG: "2023-12-22.0"
+    FDO_DISTRIBUTION_TAG: "2023-12-22.4"
     FDO_REPO_SUFFIX: android
 
 ###
@@ -35,7 +35,7 @@ debian:android-sdk:container_prep:
     - .monado.variables.debian:android-sdk
     - .fdo.container-build@debian # from ci-templates
   variables:
-    FDO_DISTRIBUTION_PACKAGES: 'ca-certificates cmake default-jdk-headless git glslang-tools gpg ninja-build pkg-config python3 unzip wget'
+    FDO_DISTRIBUTION_PACKAGES: 'ca-certificates cmake curl default-jdk-headless git glslang-tools ninja-build pkg-config python3 scrypt sq unzip wget xz-utils'
     FDO_DISTRIBUTION_EXEC: 'env FDO_CI_CONCURRENT=${FDO_CI_CONCURRENT} bash .gitlab-ci/android_container_prep.sh'
 
 ###
