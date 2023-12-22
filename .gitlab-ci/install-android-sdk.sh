@@ -15,7 +15,9 @@ set -eo pipefail
 VERSION=10406996
 ROOT=${ROOT:-/opt/android-sdk}
 ANDROID_COMPILE_SDK=${ANDROID_COMPILE_SDK:-33}
-ANDROID_BUILD_TOOLS=${ANDROID_BUILD_TOOLS:-33.0.1}
+ANDROID_BUILD_TOOLS=${ANDROID_BUILD_TOOLS:-33.0.2}
+ANDROID_SDK_TOOLS=${ANDROID_SDK_TOOLS:-}
+ANDROID_EMULATOR=${ANDROID_EMULATOR:-}
 ANDROID_NDK=${ANDROID_NDK:-25.2.9519653}
 ANDROID_CMAKE=${ANDROID_CMAKE:-3.22.1}
 
@@ -38,13 +40,12 @@ echo y | $SDKMANAGER "platform-tools" >> /dev/null
 echo "Installing the Android build tools ${ANDROID_BUILD_TOOLS}"
 echo y | $SDKMANAGER "build-tools;${ANDROID_BUILD_TOOLS}" >> /dev/null
 
+echo "Installing the Android emulator"
+echo y | $SDKMANAGER "emulator" >> /dev/null
+
 echo "Installing the Android ndk ${ANDROID_NDK}"
 echo y | $SDKMANAGER "ndk;${ANDROID_NDK}" >> /dev/null
 
 echo "Installing Android CMake ${ANDROID_CMAKE}"
 echo y | $SDKMANAGER "cmake;${ANDROID_CMAKE}" >> /dev/null
-
-set +o pipefail
-yes | $SDKMANAGER --licenses
-set -o pipefail
 

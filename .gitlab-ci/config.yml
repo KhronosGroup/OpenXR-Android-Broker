@@ -15,18 +15,19 @@ distributions:
         distro_version: bookworm
         repo_suffix: android
         script: android_container_prep.sh
-        tag: "2023-12-22.0"
+        tag: "2023-12-22.4"
         # This must match compileSdkVersion in the various build.gradle
         android_compile_sdk: 33
         # This is implied to match the compile SDK?
-        android_build_tools: 33.0.1
+        # Must match build.gradle to avoid wasting time/bandwidth
+        android_build_tools: 33.0.2
         # look up on https://developer.android.com/studio/index.html#downloads when updating other versions
         android_cli_tools: 10406996
         # Version of CMake to install via sdkmanager
         android_cmake: 3.22.1
 
-        # Version of the NDK to install
-        # now installed through SDK Manager
+        # Version of the NDK to install: now installed through SDK Manager
+        # Must match build.gradle to avoid wasting time/bandwidth
         android_ndk: 25.2.9519653
 
         packages:
@@ -40,4 +41,8 @@ distributions:
           ca-certificates:
           glslang-tools:
           default-jdk-headless:
-          gpg:
+          # for grabbing release assets
+          sq:
+          curl:
+          scrypt:
+          xz-utils:

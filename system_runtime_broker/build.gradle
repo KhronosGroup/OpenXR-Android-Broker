@@ -10,6 +10,8 @@ plugins {
 android {
     namespace 'org.khronos.openxr.system_runtime_broker'
     compileSdkVersion 33
+    buildToolsVersion project.defaultBuildToolsVersion
+
     defaultConfig {
         applicationId "org.khronos.openxr.system_runtime_broker"
         minSdkVersion 24
