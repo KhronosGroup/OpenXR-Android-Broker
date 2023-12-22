@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: OpenXR-Android-Runtime-Broker
-Upstream-Contact: Ryan Pavlik <ryan.pavlik@collabora.com>
+Upstream-Contact: Rylie Pavlik <rylie.pavlik@collabora.com>
 Source: https://gitlab.freedesktop.org/monado/utilities/draft-openxr-android-broker-impl
 
 Files: installable_runtime_broker/src/main/res/mipmap-hdpi/*
