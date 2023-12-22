@@ -4,7 +4,7 @@
 # Please run the following from the repo root after modifying this file:
 #   make -f .gitlab-ci/ci-scripts.mk
 
-fdo_ci_templates_sha: 976b2e1ed25998fe36f90fc8bb72fe2acbab405b
+fdo_ci_templates_sha: 185ede0e9b9b1924b92306ab8b882a6294e92613
 
 # The distributions we'll make an image for
 distributions:
