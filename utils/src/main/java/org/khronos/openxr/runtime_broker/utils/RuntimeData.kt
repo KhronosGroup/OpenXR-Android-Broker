@@ -8,8 +8,7 @@ import android.content.pm.ResolveInfo
 import android.content.pm.ServiceInfo
 import android.os.Bundle
 import android.util.Log
-import java.lang.ClassCastException
-import java.util.HashMap
+import java.io.File
 import java.util.regex.Pattern
 import org.khronos.openxr.runtime_broker.utils.BrokerContract.BrokerType
 
@@ -217,7 +216,7 @@ class RuntimeData {
             val functions = getFunctionsMap(bundle)
             return RuntimeData(
                 info,
-                getAbiNativeLibraryDir(applicationInfo, abi),
+                getAbiNativeLibraryDir(applicationInfo, abi, bundle.getString(soMetadataName)!!),
                 bundle.getString(soMetadataName)!!,
                 bundle.getInt(versionMetadataName),
                 functions,
@@ -230,6 +229,23 @@ class RuntimeData {
             // unfortunately the useful members of ApplicationInfo are marked UnsupportedAppUsage
             // and Hide
             return applicationInfo.nativeLibraryDir
+        }
+
+        private fun getAbiNativeLibraryDir(
+            applicationInfo: ApplicationInfo,
+            abi: String,
+            soMetadataName: String
+        ): String {
+            var extractNativeLibDir = getAbiNativeLibraryDir(applicationInfo, abi)
+            var soFile = File(extractNativeLibDir + File.separator + soMetadataName)
+
+            // If the file does not exist, it is considered uncompressed native libs.
+            // applicationInfo.sourceDir!/lib/ABI
+            if (!soFile.exists()) {
+                return applicationInfo.sourceDir + "!/lib/" + abi
+            }
+
+            return extractNativeLibDir
         }
     }
 }
