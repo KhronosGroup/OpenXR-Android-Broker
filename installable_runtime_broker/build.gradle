@@ -3,9 +3,9 @@
 
 plugins {
     id 'com.android.application'
-    id 'dagger.hilt.android.plugin'
     id 'kotlin-android'
     id 'kotlin-kapt'
+    id 'com.google.dagger.hilt.android'
     id 'com.mikepenz.aboutlibraries.plugin'
     id 'com.diffplug.spotless'
 }
@@ -83,6 +83,11 @@ dependencies {
     implementation project(':utils')
 
     kapt "com.google.dagger:hilt-android-compiler:$hiltVersion"
+}
+
+// Allow references to generated code
+kapt {
+    correctErrorTypes true
 }
 
 spotless {
