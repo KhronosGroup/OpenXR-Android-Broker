@@ -60,14 +60,18 @@ abstract class AbstractRuntimeBroker : ContentProvider() {
                 )
             // This table is allowed to have more than one row,
             // to provide multiple ways of accessing the runtime so file.
-            // However, in this broker, as implemented, we still only return
-            // a single row.
-            // So, asking for row 0 or asking for a dir (all rows)
-            // are equivalent.
-            val row = parsed.row ?: 0
-            if (runtime != null && row == 0) {
-                Log.i(TAG, "Returning runtime: ${runtime.nativeLibraryDir}  ${runtime.soFilename}")
-                runtimeCursorBuilder.addRow(0, runtime)
+            // This table might have two rows
+            if (runtime != null) {
+                val row = parsed.row
+                if (row == null) {
+                    runtimeCursorBuilder.addAllRows(runtime)
+                } else {
+                    Log.i(
+                        TAG,
+                        "Returning runtime (row ${row}):  ${runtime.nativeLibraryDir}  ${runtime.sourceDir}  ${runtime.soFilename}",
+                    )
+                    runtimeCursorBuilder.addRow(row, runtime)
+                }
             }
         } catch (e: Exception) {
             Log.w(TAG, "Caught exception in runtimeChooser: ${e.message}")

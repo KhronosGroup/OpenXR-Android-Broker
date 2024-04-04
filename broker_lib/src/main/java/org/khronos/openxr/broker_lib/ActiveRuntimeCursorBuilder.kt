@@ -60,6 +60,16 @@ internal class ActiveRuntimeCursorBuilder(
         cursor.addRow(row)
     }
 
+    fun addAllRows(data: RuntimeData) {
+        if (runtimes != null) {
+            return
+        }
+        addRow(0, data)
+        if (data.sourceDir != null) {
+            addRow(1, data)
+        }
+    }
+
     init {
         for (column in projection) {
             val filler =
