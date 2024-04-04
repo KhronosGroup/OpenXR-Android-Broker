@@ -59,7 +59,11 @@ abstract class AbstractRuntimeBroker : ContentProvider() {
                     parsed.majorVer,
                     parsed.abi
                 )
-            // This table only has one row, so asking for row 0 or asking for a dir (all rows)
+            // This table is allowed to have more than one row,
+            // to provide multiple ways of accessing the runtime so file.
+            // However, in this broker, as implemented, we still only return
+            // a single row.
+            // So, asking for row 0 or asking for a dir (all rows)
             // are equivalent.
             val row = parsed.row ?: 0
             if (runtime != null && row == 0) {

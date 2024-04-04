@@ -37,9 +37,12 @@ object BrokerContract {
     /**
      * Contains details for the /openxr/[major_ver]/abi/[abi]/runtimes/active URI.
      *
-     * This URI represents a "table" containing at most one item, the currently active runtime. The
-     * policy of which runtime is chosen to be active (if more than one is installed) is left to the
-     * content provider.
+     * This URI represents a "table" containing items corresponding to the currently active runtime.
+     * Older versions of the OpenXR loader only look at the first item, later items may be provided
+     * for forward compatibility.
+     *
+     * The policy of which runtime is chosen to be active (if more than one is installed) is left to
+     * the content provider.
      *
      * No sort order is required to be honored by the content provider.
      */
