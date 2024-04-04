@@ -1,9 +1,8 @@
-// Copyright 2020, Collabora, Ltd.
+// Copyright 2020-2024, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 package org.khronos.openxr.runtime_broker.utils
 
 import android.content.ComponentName
-import android.content.pm.ApplicationInfo
 import android.content.pm.ResolveInfo
 import android.content.pm.ServiceInfo
 import android.os.Bundle
@@ -25,11 +24,10 @@ class RuntimeData {
     /** The package name associated with the runtime */
     val packageName: String
 
-    /**
-     * The native library directory.
-     *
-     * @todo This might carry the wrong ABI-specific suffix, how to fix?
-     */
+    /** The full path to the base APK, if applicable */
+    val sourceDir: String?
+
+    /** The native library directory, suitable only for a single ABI. */
     val nativeLibraryDir: String
 
     /**
@@ -73,6 +71,7 @@ class RuntimeData {
      * Constructor
      *
      * @param packageName the package name associated with the OpenXR runtime
+     * @param sourceDir Full path to the base APK, if applicable.
      * @param nativeLibraryDir Full path to the directory containing the .so file
      * @param soFilename the filename of the .so file containing the runtime entry points
      * @param majorVersion the major version of OpenXR implemented
@@ -82,6 +81,7 @@ class RuntimeData {
      */
     constructor(
         packageName: String,
+        sourceDir: String?,
         nativeLibraryDir: String,
         soFilename: String,
         majorVersion: Int,
@@ -90,6 +90,7 @@ class RuntimeData {
     ) {
         serviceInfo = null
         this.packageName = packageName
+        this.sourceDir = sourceDir
         this.nativeLibraryDir = nativeLibraryDir
         this.soFilename = soFilename
         this.majorVersion = majorVersion.toLong()
@@ -105,6 +106,7 @@ class RuntimeData {
      * Constructor
      *
      * @param serviceInfo the ServiceInfo associated with the OpenXR runtime
+     * @param sourceDir Full path to the base APK, if applicable.
      * @param nativeLibraryDir Full path to the directory containing the .so file
      * @param soFilename the filename of the .so file containing the runtime entry points
      * @param majorVersion the major version of OpenXR implemented
@@ -114,6 +116,7 @@ class RuntimeData {
      */
     constructor(
         serviceInfo: ServiceInfo,
+        sourceDir: String?,
         nativeLibraryDir: String,
         soFilename: String,
         majorVersion: Int,
@@ -122,6 +125,7 @@ class RuntimeData {
     ) {
         this.serviceInfo = serviceInfo
         packageName = serviceInfo.packageName
+        this.sourceDir = sourceDir
         this.nativeLibraryDir = nativeLibraryDir
         this.soFilename = soFilename
         this.majorVersion = majorVersion.toLong()
@@ -216,6 +220,7 @@ class RuntimeData {
             val functions = getFunctionsMap(bundle)
             return RuntimeData(
                 info,
+                applicationInfo.sourceDir,
                 getAbiNativeLibraryDir(applicationInfo, abi, bundle.getString(soMetadataName)!!),
                 bundle.getString(soMetadataName)!!,
                 bundle.getInt(versionMetadataName),

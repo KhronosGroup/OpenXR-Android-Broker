@@ -32,9 +32,8 @@ internal class ActiveRuntimeCursorBuilder(
         @Suppress("UNUSED_PARAMETER")
         private fun fillColumnPackageName(item: Int, data: RuntimeData): String = data.packageName
 
-        @Suppress("UNUSED_PARAMETER")
         private fun fillColumnNativeLibDir(item: Int, data: RuntimeData): String =
-            data.nativeLibraryDir
+            if (item == 1 && data.sourceDir != null) data.sourceDir + "!" else data.nativeLibraryDir
 
         @Suppress("UNUSED_PARAMETER")
         private fun fillColumnSoFilename(item: Int, data: RuntimeData): String = data.soFilename
@@ -47,6 +46,9 @@ internal class ActiveRuntimeCursorBuilder(
     private val columnFillers = ArrayList<ColFiller>()
     val cursor: MatrixCursor
 
+    /**
+     * If you pass itemNum = 1, you get the path using the APK path and ! instead of nativeLibDir
+     */
     fun addRow(itemNum: Int, data: RuntimeData) {
         if (runtimes != null) {
             return

@@ -67,7 +67,8 @@ fun getRuntimeFromContentProvider(
         } else {
             mapOf()
         }
-    val data = RuntimeData(packageName, nativeLibDir, soFilename, majorVersion, functions, type)
+    val data =
+        RuntimeData(packageName, null, nativeLibDir, soFilename, majorVersion, functions, type)
     cursor.close()
     return data
 }
