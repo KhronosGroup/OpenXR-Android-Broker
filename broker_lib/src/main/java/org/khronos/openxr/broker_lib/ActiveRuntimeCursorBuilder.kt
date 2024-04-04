@@ -1,4 +1,4 @@
-// Copyright 2020, Collabora, Ltd.
+// Copyright 2020-2024, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 package org.khronos.openxr.broker_lib
 
@@ -9,49 +9,43 @@ import java.util.Vector
 import org.khronos.openxr.runtime_broker.utils.BrokerContract.ActiveRuntime.Columns
 import org.khronos.openxr.runtime_broker.utils.RuntimeData
 
+typealias ColFiller = (Int, RuntimeData) -> Any?
+
 internal class ActiveRuntimeCursorBuilder(
     private val runtimes: List<RuntimeData>?,
     projection: Array<String>,
 ) {
     companion object {
-        private val columnFillerHashMap = HashMap<String, ColumnFiller?>()
+        private val columnFillerHashMap = HashMap<String, ColFiller?>()
 
         init {
-            columnFillerHashMap[BaseColumns._ID] = ColumnFiller { item: Int, _: RuntimeData ->
-                item
-            }
-            columnFillerHashMap[Columns.PACKAGE_NAME] = ColumnFiller { _: Int, data: RuntimeData ->
-                data.packageName
-            }
-            columnFillerHashMap[Columns.NATIVE_LIB_DIR] =
-                ColumnFiller { _: Int, data: RuntimeData ->
-                    data.nativeLibraryDir
-                }
-            columnFillerHashMap[Columns.SO_FILENAME] = ColumnFiller { _: Int, data: RuntimeData ->
-                data.soFilename
-            }
-            columnFillerHashMap[Columns.HAS_FUNCTIONS] = ColumnFiller { _: Int, data: RuntimeData ->
-                if (data.functions.isEmpty()) 0 else 1
-            }
+            columnFillerHashMap[BaseColumns._ID] = ::fillColumnItem
+            columnFillerHashMap[Columns.PACKAGE_NAME] = ::fillColumnPackageName
+            columnFillerHashMap[Columns.NATIVE_LIB_DIR] = ::fillColumnNativeLibDir
+            columnFillerHashMap[Columns.SO_FILENAME] = ::fillColumnSoFilename
+            columnFillerHashMap[Columns.HAS_FUNCTIONS] = ::fillColumnHasFunction
         }
+
+        @Suppress("UNUSED_PARAMETER")
+        private fun fillColumnItem(item: Int, data: RuntimeData): Int = item
+
+        @Suppress("UNUSED_PARAMETER")
+        private fun fillColumnPackageName(item: Int, data: RuntimeData): String = data.packageName
+
+        @Suppress("UNUSED_PARAMETER")
+        private fun fillColumnNativeLibDir(item: Int, data: RuntimeData): String =
+            data.nativeLibraryDir
+
+        @Suppress("UNUSED_PARAMETER")
+        private fun fillColumnSoFilename(item: Int, data: RuntimeData): String = data.soFilename
+
+        @Suppress("UNUSED_PARAMETER")
+        private fun fillColumnHasFunction(item: Int, data: RuntimeData): Int =
+            if (data.functions.isEmpty()) 0 else 1
     }
 
-    private val columnFillers = ArrayList<ColumnFiller>()
+    private val columnFillers = ArrayList<ColFiller>()
     val cursor: MatrixCursor
-
-    fun addRow(itemNum: Int) {
-        runtimes ?: return
-
-        if (itemNum >= runtimes.size) {
-            return
-        }
-        val data = runtimes[itemNum]
-        val row = ArrayList<Any?>(columnFillers.size)
-        for (filler in columnFillers) {
-            row.add(filler.getColumnData(itemNum, data))
-        }
-        cursor.addRow(row)
-    }
 
     fun addRow(itemNum: Int, data: RuntimeData) {
         if (runtimes != null) {
@@ -59,13 +53,9 @@ internal class ActiveRuntimeCursorBuilder(
         }
         val row = Vector<Any?>()
         for (filler in columnFillers) {
-            row.add(filler.getColumnData(itemNum, data))
+            row.add(filler(itemNum, data))
         }
         cursor.addRow(row)
-    }
-
-    private fun interface ColumnFiller {
-        fun getColumnData(itemNum: Int, data: RuntimeData): Any?
     }
 
     init {
