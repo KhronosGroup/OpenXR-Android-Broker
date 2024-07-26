@@ -3,7 +3,7 @@
 
 plugins {
     alias libs.plugins.android.application
-    id 'com.diffplug.spotless'
+    alias libs.plugins.spotless
 }
 
 android {

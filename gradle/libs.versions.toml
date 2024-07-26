@@ -5,6 +5,10 @@ kotlin = '1.9.25'
 androidGradlePlugin = '8.4.1'
 hilt = '2.51.1'
 
+# Version 7, in beta at last check, will fix the Gradle configuration cache warning.
+# Wait until it is out in non-beta before moving to use the cache.
+spotless = '6.25.0'
+
 desugar = '2.0.4'
 
 androidxAnnotation = '1.8.1'
@@ -32,3 +36,4 @@ android-library = { id = "com.android.library", version.ref = "androidGradlePlug
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

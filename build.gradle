@@ -35,9 +35,7 @@ plugins {
     alias libs.plugins.kotlin.kapt apply false
     alias libs.plugins.hilt.android apply false
 
-    // Spotless for Java and Kotlin's code formatting
-    // Version 7, in beta at last check, will fix the Gradle configuration cache warning.
-    id 'com.diffplug.spotless' version "6.25.0"
+    alias libs.plugins.spotless
 }
 
 spotless {
