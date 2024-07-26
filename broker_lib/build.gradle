@@ -50,13 +50,13 @@ dependencies {
 spotless {
     java {
         target 'src/*/java/**/*.java'
-        googleJavaFormat('1.17.0').aosp().reflowLongStrings()
+        googleJavaFormat().aosp().reflowLongStrings()
         // fix formatting of type annotations.
         formatAnnotations()
     }
 
     kotlin {
         target 'src/*/java/**/*.kt'
-        ktfmt('0.43').kotlinlangStyle()
+        ktfmt().kotlinlangStyle()
     }
 }

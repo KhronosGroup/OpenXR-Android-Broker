@@ -42,7 +42,7 @@ spotless {
     java {
         target 'src/main/java/**/*.java'
         // apply a specific flavor of google-java-format.
-        googleJavaFormat('1.17.0').aosp().reflowLongStrings()
+        googleJavaFormat().aosp().reflowLongStrings()
         // fix formatting of type annotations.
         formatAnnotations()
     }
@@ -50,6 +50,6 @@ spotless {
     kotlin {
         target 'src/main/java/**/*.kt'
         // Use ktfmt(https://github.com/facebook/ktfmt) as the default Kotlin formatter.
-        ktfmt('0.43').kotlinlangStyle()
+        ktfmt().kotlinlangStyle()
     }
 }

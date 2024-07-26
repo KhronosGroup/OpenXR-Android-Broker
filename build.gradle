@@ -40,7 +40,8 @@ plugins {
     id 'com.google.dagger.hilt.android' version "$hiltVersion" apply false
 
     // Spotless for Java and Kotlin's code formatting
-    id 'com.diffplug.spotless' version "6.18.0"
+    // Version 7, in beta at last check, will fix the Gradle configuration cache warning.
+    id 'com.diffplug.spotless' version "6.25.0"
 }
 
 spotless {
@@ -58,8 +59,8 @@ spotless {
 }
 
 spotlessPredeclare {
-    // apply a specific flavor of google-java-format.
-    java { googleJavaFormat('1.17.0') }
+    // Use default version of google-java-format - specific flavor chosen in module builds
+    java { googleJavaFormat() }
     // Use ktfmt(https://github.com/facebook/ktfmt) as the default Kotlin formatter.
-    kotlin { ktfmt('0.43') }
+    kotlin { ktfmt() }
 }
