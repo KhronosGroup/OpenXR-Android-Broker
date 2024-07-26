@@ -1,4 +1,4 @@
-# Copyright 2020-2023, Collabora, Ltd.
+# Copyright 2020-2024, Collabora, Ltd.
 # SPDX-License-Identifier: BSL-1.0
 
 # Detached MR pipelines, needed due to https://gitlab.freedesktop.org/freedesktop/freedesktop/-/issues/438
@@ -30,6 +30,8 @@ android:build:
   stage: build
   extends: .monado.image.debian:android-sdk
   script:
+    # Be absolutely sure the official artifacts are not here before building this non-release build
+    - rm -rf installable_runtime_broker/src/official
     - ./gradlew clean
     - ./gradlew assembleDebug
     - ./gradlew spotlessCheck
@@ -38,9 +40,8 @@ android:build:
   artifacts:
    paths:
      - sampleclient/build/outputs/apk/debug/sampleclient-debug.apk
-     - installable_runtime_broker/build/outputs/apk/debug/installable_runtime_broker-debug.apk
-     - installable_runtime_broker/build/outputs/apk/release/installable_runtime_broker-release-unsigned.apk
-     - installable_runtime_broker/build/outputs/bundle/release/installable_runtime_broker-release.aab
+     - installable_runtime_broker/build/outputs/apk/dev/debug/*
+     - installable_runtime_broker/build/outputs/apk/dev/release/*
 
 # Do the build for releases
 release:build:
@@ -57,5 +58,5 @@ release:build:
     - rm -rf installable_runtime_broker/src/official
   artifacts:
    paths:
-     - installable_runtime_broker/build/outputs/apk/official/release/installable_runtime_broker-official-release-unsigned.apk
-     - installable_runtime_broker/build/outputs/bundle/officialRelease/installable_runtime_broker-official-release.aab
+     - installable_runtime_broker/build/outputs/apk/official/release/*
+     - installable_runtime_broker/build/outputs/bundle/officialRelease/*
