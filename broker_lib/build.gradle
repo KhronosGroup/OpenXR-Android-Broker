@@ -1,4 +1,4 @@
-// Copyright 2020-2023, Collabora, Ltd.
+// Copyright 2020-2024, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 
 plugins {
@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    compileSdk 33
+    compileSdk 34
     namespace 'org.khronos.openxr.broker_lib'
     defaultConfig {
         minSdkVersion 24
-        targetSdk defaultTargetSdkVersion
+        targetSdkVersion defaultTargetSdkVersion
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

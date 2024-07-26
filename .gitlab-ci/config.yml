@@ -15,12 +15,12 @@ distributions:
         distro_version: bookworm
         repo_suffix: android
         script: android_container_prep.sh
-        tag: "2023-12-22.4"
+        tag: "20240726"
         # This must match compileSdkVersion in the various build.gradle
-        android_compile_sdk: 33
+        android_compile_sdk: 34
         # This is implied to match the compile SDK?
         # Must match build.gradle to avoid wasting time/bandwidth
-        android_build_tools: 33.0.2
+        android_build_tools: 34.0.0
         # look up on https://developer.android.com/studio/index.html#downloads when updating other versions
         android_cli_tools: 10406996
         # Version of CMake to install via sdkmanager

@@ -1,4 +1,4 @@
-// Copyright 2020-2023, Collabora, Ltd.
+// Copyright 2020-2024, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 
 plugins {
@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace 'org.khronos.openxr.sampleclient'
-    compileSdk 33
+    compileSdk 34
 
     defaultConfig {
         applicationId "org.khronos.openxr.sampleclient"
