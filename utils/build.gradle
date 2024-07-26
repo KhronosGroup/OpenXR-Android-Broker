@@ -32,7 +32,7 @@ android {
 }
 
 dependencies {
-    implementation "androidx.annotation:annotation:$androidxAnnotationVersion"
+    implementation libs.androidx.annotation
     implementation libs.androidx.coreKtx
     implementation libs.kotlin.stdlib
 }
