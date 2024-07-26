@@ -33,7 +33,8 @@ internal class ActiveRuntimeCursorBuilder(
         private fun fillColumnPackageName(item: Int, data: RuntimeData): String = data.packageName
 
         private fun fillColumnNativeLibDir(item: Int, data: RuntimeData): String =
-            if (item == 1 && data.sourceDir != null) data.sourceDir + "!" else data.nativeLibraryDir
+            if (item == 1 && data.sourceDir != null) data.getAlternateNativeLibraryDir()
+            else data.nativeLibraryDir
 
         @Suppress("UNUSED_PARAMETER")
         private fun fillColumnSoFilename(item: Int, data: RuntimeData): String = data.soFilename

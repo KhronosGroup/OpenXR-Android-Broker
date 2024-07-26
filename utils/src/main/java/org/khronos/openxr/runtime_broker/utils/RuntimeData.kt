@@ -30,6 +30,14 @@ class RuntimeData {
     /** The native library directory, suitable only for a single ABI. */
     val nativeLibraryDir: String
 
+    /** Alternate native library directory, using the ability of dlopen to open inside of APKs. */
+    val alternateNativeLibraryDir: String?
+    //    fun getAlternateNativeLibraryDir(abi: String): String? {
+    //        if (sourceDir == null) return null
+    //        return "${sourceDir}!lib/${abi}"
+    //
+    //    }
+
     /**
      * The filename of the .so file containing the runtime entry points.
      *
@@ -71,7 +79,6 @@ class RuntimeData {
      * Constructor
      *
      * @param packageName the package name associated with the OpenXR runtime
-     * @param sourceDir Full path to the base APK, if applicable.
      * @param nativeLibraryDir Full path to the directory containing the .so file
      * @param soFilename the filename of the .so file containing the runtime entry points
      * @param majorVersion the major version of OpenXR implemented
@@ -81,7 +88,6 @@ class RuntimeData {
      */
     constructor(
         packageName: String,
-        sourceDir: String?,
         nativeLibraryDir: String,
         soFilename: String,
         majorVersion: Int,
@@ -90,8 +96,9 @@ class RuntimeData {
     ) {
         serviceInfo = null
         this.packageName = packageName
-        this.sourceDir = sourceDir
+        this.sourceDir = null
         this.nativeLibraryDir = nativeLibraryDir
+        this.alternateNativeLibraryDir = null
         this.soFilename = soFilename
         this.majorVersion = majorVersion.toLong()
         this.functions = functions
@@ -106,8 +113,9 @@ class RuntimeData {
      * Constructor
      *
      * @param serviceInfo the ServiceInfo associated with the OpenXR runtime
-     * @param sourceDir Full path to the base APK, if applicable.
      * @param nativeLibraryDir Full path to the directory containing the .so file
+     * @param alternateNativeLibraryDir Full path to the base APK plus ! and the directory for the
+     *   lib, if applicable.
      * @param soFilename the filename of the .so file containing the runtime entry points
      * @param majorVersion the major version of OpenXR implemented
      * @param functions Function name map
@@ -116,8 +124,8 @@ class RuntimeData {
      */
     constructor(
         serviceInfo: ServiceInfo,
-        sourceDir: String?,
         nativeLibraryDir: String,
+        alternateNativeLibraryDir: String?,
         soFilename: String,
         majorVersion: Int,
         functions: Map<String, String>,
@@ -125,7 +133,7 @@ class RuntimeData {
     ) {
         this.serviceInfo = serviceInfo
         packageName = serviceInfo.packageName
-        this.sourceDir = sourceDir
+        this.sourceDir = null
         this.nativeLibraryDir = nativeLibraryDir
         this.soFilename = soFilename
         this.majorVersion = majorVersion.toLong()
@@ -155,6 +163,9 @@ class RuntimeData {
                 funcName
             } else null
         }
+
+        private fun computeAlternateNativeLibDir(sourceDir: String?, abi: String): String? =
+            if (sourceDir != null) "${sourceDir}!lib/${abi}" else null
 
         /**
          * Get the ComponentName for a Service
