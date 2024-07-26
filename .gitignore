@@ -7,6 +7,13 @@
 installable_runtime_broker/src/release/
 installable_runtime_broker/src/official/
 
+.*
+!.git-blame-ignore-revs
+!.gitignore
+!.gitlab-ci/
+!.gitlab-ci.yml
+!.mailmap
+!.reuse/
 
 # Built application files
 *.apk
