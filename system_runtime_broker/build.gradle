@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: BSL-1.0
 
 plugins {
-    id 'com.android.application'
+    alias libs.plugins.android.application
     id 'kotlin-android'
     id 'com.diffplug.spotless'
 }
