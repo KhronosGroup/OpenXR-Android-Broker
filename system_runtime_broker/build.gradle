@@ -37,7 +37,7 @@ android {
 }
 
 dependencies {
-    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation libs.androidx.appcompat
     implementation "androidx.core:core-ktx:$androidxCoreVersion"
     implementation libs.kotlin.stdlib
     implementation project(':broker_lib')
