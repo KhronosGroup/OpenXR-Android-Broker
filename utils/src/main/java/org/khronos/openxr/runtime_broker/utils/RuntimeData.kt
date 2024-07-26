@@ -224,23 +224,18 @@ class RuntimeData {
             )
         }
 
-        private fun getAbiNativeLibraryDir(applicationInfo: ApplicationInfo, abi: String): String {
-            // STOPSHIP: 11/11/2020 this isn't doing anything right now, but should.
-            // unfortunately the useful members of ApplicationInfo are marked UnsupportedAppUsage
-            // and Hide
-            return applicationInfo.nativeLibraryDir
-        }
-
         private fun getAbiNativeLibraryDir(
             applicationInfo: ApplicationInfo,
             abi: String,
             soMetadataName: String
         ): String {
-            var extractNativeLibDir = getAbiNativeLibraryDir(applicationInfo, abi)
-            var soFile = File(extractNativeLibDir + File.separator + soMetadataName)
+            val extractNativeLibDir = applicationInfo.nativeLibraryDir
+            val soFile = File(extractNativeLibDir + File.separator + soMetadataName)
 
-            // If the file does not exist, it is considered uncompressed native libs.
-            // applicationInfo.sourceDir!/lib/ABI
+            // If the file does not exist, it is assumed to be "uncompressed native libs"
+            // and loaded directly from the archive.
+            // e.g. applicationInfo.sourceDir!/lib/ABI
+            // Requires use of OpenXR loader 1.0.34 or newer!
             if (!soFile.exists()) {
                 return applicationInfo.sourceDir + "!/lib/" + abi
             }
