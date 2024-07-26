@@ -7,7 +7,6 @@ buildscript {
         defaultTargetSdkVersion = 34
 
         kotlinVersion = '1.9.25'
-        gradlePluginVersion = '8.4.1'
         desugarVersion = '2.0.4'
 
         androidxAnnotationVersion = '1.8.1'
@@ -26,7 +25,6 @@ buildscript {
         aboutLibrariesVersion = '8.9.4'
     }
     dependencies {
-        classpath "com.google.dagger:hilt-android-gradle-plugin:$hiltVersion"
         classpath "com.mikepenz.aboutlibraries.plugin:aboutlibraries-plugin:$aboutLibrariesVersion"
     }
 }
@@ -35,8 +33,9 @@ plugins {
     alias libs.plugins.android.application apply false
     alias libs.plugins.android.library apply false
 
-    id 'org.jetbrains.kotlin.android' version "$kotlinVersion" apply false
-    id 'com.google.dagger.hilt.android' version "$hiltVersion" apply false
+    alias libs.plugins.kotlin.android apply false
+    alias libs.plugins.kotlin.kapt apply false
+    alias libs.plugins.hilt.android apply false
 
     // Spotless for Java and Kotlin's code formatting
     // Version 7, in beta at last check, will fix the Gradle configuration cache warning.
