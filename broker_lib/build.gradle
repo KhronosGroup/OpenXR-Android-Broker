@@ -40,11 +40,11 @@ dependencies {
     implementation "androidx.core:core-ktx:$androidxCoreVersion"
     api project(':utils')
 
-    androidTestImplementation "androidx.test:core:$androidxTestVersion"
-    androidTestImplementation "androidx.test:runner:$androidxTestVersion"
-    androidTestImplementation "androidx.test:rules:$androidxTestVersion"
-    androidTestImplementation "androidx.test.ext:truth:$androidxTestVersion"
-    androidTestImplementation 'com.google.truth:truth:1.4.4'
+    androidTestImplementation libs.androidx.test.core
+    androidTestImplementation libs.androidx.test.runner
+    androidTestImplementation libs.androidx.test.rules
+    androidTestImplementation libs.androidx.test.extTruth
+    androidTestImplementation libs.truth
 }
 
 spotless {

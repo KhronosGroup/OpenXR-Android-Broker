@@ -9,6 +9,9 @@ hilt = '2.51.1'
 # Wait until it is out in non-beta before moving to use the cache.
 spotless = '6.25.0'
 
+androidxTest = '1.6.1'
+truth = '1.4.4'
+
 desugar = '2.0.4'
 
 androidxAnnotation = '1.8.1'
@@ -20,7 +23,6 @@ androidxLifecycleViewmodel = '2.8.4'
 androidxNavigation = '2.7.7'
 androidxPreference = '1.2.1'
 androidxRecyclerView = '1.3.2'
-androidxTest = '1.6.1'
 
 material = '1.12.0'
 aboutLibraries = '8.9.4'
@@ -30,6 +32,12 @@ kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-androidCompiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidxAppCompat" }
+
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTest" }
+androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTest" }
+androidx-test-rules = { module = "androidx.test:rules", version.ref = "androidxTest" }
+androidx-test-extTruth = { module = "androidx.test.ext:truth", version.ref = "androidxTest" }
+truth = { module = "com.google.truth:truth", version.ref = "truth" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
