@@ -1,14 +1,13 @@
-// Copyright 2020-2023, Collabora, Ltd.
+// Copyright 2020-2024, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
     ext {
         defaultTargetSdkVersion = 33
-        defaultBuildToolsVersion = "33.0.2"
 
         kotlinVersion = '1.8.10'
-        gradlePluginVersion = '7.4.1'
+        gradlePluginVersion = '8.2.0'
         desugarVersion = '1.1.5'
 
         androidxAnnotationVersion = '1.5.0'
