@@ -1,4 +1,4 @@
-// Copyright 2020-2023, Collabora, Ltd.
+// Copyright 2020-2024, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 
 plugins {
@@ -9,8 +9,7 @@ plugins {
 
 android {
     namespace 'org.khronos.openxr.system_runtime_broker'
-    compileSdkVersion 33
-    buildToolsVersion project.defaultBuildToolsVersion
+    compileSdk 34
 
     defaultConfig {
         applicationId "org.khronos.openxr.system_runtime_broker"
@@ -50,7 +49,7 @@ spotless {
     java {
         target 'src/main/java/**/*.java'
         // apply a specific flavor of google-java-format.
-        googleJavaFormat('1.17.0').aosp().reflowLongStrings()
+        googleJavaFormat().aosp().reflowLongStrings()
         // fix formatting of type annotations.
         formatAnnotations()
     }
@@ -58,6 +57,6 @@ spotless {
     kotlin {
         target 'src/main/java/**/*.kt'
         // Use ktfmt(https://github.com/facebook/ktfmt) as the default Kotlin formatter.
-        ktfmt('0.43').kotlinlangStyle()
+        ktfmt().kotlinlangStyle()
     }
 }

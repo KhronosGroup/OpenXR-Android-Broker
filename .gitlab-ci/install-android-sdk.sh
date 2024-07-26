@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright 2022-2023, Collabora, Ltd. and the Monado contributors
+# Copyright 2022-2024, Collabora, Ltd. and the Monado contributors
 # SPDX-License-Identifier: BSL-1.0
 
 ##
@@ -14,8 +14,8 @@
 set -eo pipefail
 VERSION=10406996
 ROOT=${ROOT:-/opt/android-sdk}
-ANDROID_COMPILE_SDK=${ANDROID_COMPILE_SDK:-33}
-ANDROID_BUILD_TOOLS=${ANDROID_BUILD_TOOLS:-33.0.2}
+ANDROID_COMPILE_SDK=${ANDROID_COMPILE_SDK:-34}
+ANDROID_BUILD_TOOLS=${ANDROID_BUILD_TOOLS:-34.0.0}
 ANDROID_SDK_TOOLS=${ANDROID_SDK_TOOLS:-}
 ANDROID_EMULATOR=${ANDROID_EMULATOR:-}
 ANDROID_NDK=${ANDROID_NDK:-25.2.9519653}

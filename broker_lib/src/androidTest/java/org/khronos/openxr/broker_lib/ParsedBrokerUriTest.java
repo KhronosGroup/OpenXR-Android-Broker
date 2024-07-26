@@ -5,11 +5,8 @@ package org.khronos.openxr.broker_lib;
 import static com.google.common.truth.Truth.assertThat;
 
 import android.net.Uri;
-
 import androidx.annotation.NonNull;
-
 import com.google.common.truth.Truth;
-
 import org.junit.Test;
 import org.khronos.openxr.runtime_broker.utils.BrokerContract;
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CC0-1.0
-# SPDX-FileCopyrightText: 2018-2023 Collabora, Ltd. and the Monado contributors
+# SPDX-FileCopyrightText: 2018-2024 Collabora, Ltd. and the Monado contributors
 
 ###############################################
 #          GENERATED - DO NOT EDIT            #
@@ -22,7 +22,7 @@ include:
 .monado.variables.debian:android-sdk:
   variables:
     FDO_DISTRIBUTION_VERSION: "bookworm"
-    FDO_DISTRIBUTION_TAG: "2023-12-22.4"
+    FDO_DISTRIBUTION_TAG: "20240726"
     FDO_REPO_SUFFIX: android
 
 ###

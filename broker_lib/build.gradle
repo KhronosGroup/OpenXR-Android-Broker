@@ -1,4 +1,4 @@
-// Copyright 2020-2023, Collabora, Ltd.
+// Copyright 2020-2024, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 
 plugins {
@@ -8,12 +8,11 @@ plugins {
 }
 
 android {
-    compileSdkVersion 33
-    buildToolsVersion project.defaultBuildToolsVersion
+    compileSdk 34
     namespace 'org.khronos.openxr.broker_lib'
     defaultConfig {
         minSdkVersion 24
-        targetSdk defaultTargetSdkVersion
+        targetSdkVersion defaultTargetSdkVersion
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -45,19 +44,19 @@ dependencies {
     androidTestImplementation "androidx.test:runner:$androidxTestVersion"
     androidTestImplementation "androidx.test:rules:$androidxTestVersion"
     androidTestImplementation "androidx.test.ext:truth:$androidxTestVersion"
-    androidTestImplementation 'com.google.truth:truth:1.1.3'
+    androidTestImplementation 'com.google.truth:truth:1.4.4'
 }
 
 spotless {
     java {
         target 'src/*/java/**/*.java'
-        googleJavaFormat('1.17.0').aosp().reflowLongStrings()
+        googleJavaFormat().aosp().reflowLongStrings()
         // fix formatting of type annotations.
         formatAnnotations()
     }
 
     kotlin {
         target 'src/*/java/**/*.kt'
-        ktfmt('0.43').kotlinlangStyle()
+        ktfmt().kotlinlangStyle()
     }
 }
