@@ -44,6 +44,6 @@ android {
 
 dependencies {
     implementation libs.androidx.appcompat
-    implementation "androidx.constraintlayout:constraintlayout:$androidxConstraintLayoutVersion"
+    implementation libs.androidx.constraintlayout
     implementation "com.google.android.material:material:$materialVersion"
 }
