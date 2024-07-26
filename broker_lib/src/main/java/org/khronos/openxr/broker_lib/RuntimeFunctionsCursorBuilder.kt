@@ -29,6 +29,7 @@ internal class RuntimeFunctionsCursorBuilder(runtime: RuntimeData?, projection: 
     private val columnFillers = ArrayList<ColumnFiller>()
     val cursor: MatrixCursor
     private var functions: List<Entry> = ArrayList()
+
     fun addRow(itemNum: Int) {
         if (itemNum >= functions.size) {
             return

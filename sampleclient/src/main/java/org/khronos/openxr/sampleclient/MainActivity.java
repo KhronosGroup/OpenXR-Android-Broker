@@ -7,10 +7,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-
 import org.khronos.openxr.runtime_broker.utils.BrokerContract;
 
 public class MainActivity extends AppCompatActivity {

@@ -39,6 +39,7 @@ internal class ActiveRuntimeCursorBuilder(
 
     private val columnFillers = ArrayList<ColumnFiller>()
     val cursor: MatrixCursor
+
     fun addRow(itemNum: Int) {
         runtimes ?: return
 
