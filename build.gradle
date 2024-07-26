@@ -8,9 +8,9 @@ buildscript {
 
         kotlinVersion = '1.8.10'
         gradlePluginVersion = '8.2.0'
-        desugarVersion = '1.1.5'
+        desugarVersion = '2.0.4'
 
-        androidxAnnotationVersion = '1.5.0'
+        androidxAnnotationVersion = '1.8.1'
         androidxAppCompatVersion = '1.4.2'
         androidxCardViewVersion = '1.0.0'
         androidxConstraintLayoutVersion = '2.1.4'
