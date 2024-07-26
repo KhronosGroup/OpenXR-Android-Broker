@@ -3,7 +3,7 @@
 
 plugins {
     alias libs.plugins.android.application
-    id 'kotlin-android'
+    alias libs.plugins.kotlin.android
     id 'com.diffplug.spotless'
 }
 
@@ -39,7 +39,7 @@ android {
 dependencies {
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     implementation "androidx.core:core-ktx:$androidxCoreVersion"
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
+    implementation libs.kotlin.stdlib
     implementation project(':broker_lib')
     implementation project(':utils')
 

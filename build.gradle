@@ -6,7 +6,6 @@ buildscript {
     ext {
         defaultTargetSdkVersion = 34
 
-        kotlinVersion = '1.9.25'
         desugarVersion = '2.0.4'
 
         androidxAnnotationVersion = '1.8.1'
