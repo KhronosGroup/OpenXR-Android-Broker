@@ -80,13 +80,13 @@ dependencies {
     implementation "androidx.recyclerview:recyclerview:$androidxRecyclerViewVersion"
     implementation "com.google.android.material:material:$materialVersion"
     implementation libs.kotlin.stdlib
-    implementation "com.google.dagger:hilt-android:$hiltVersion"
+    implementation libs.hilt.android
     implementation "com.mikepenz:aboutlibraries-core:$aboutLibrariesVersion"
     implementation "com.mikepenz:aboutlibraries:$aboutLibrariesVersion"
     implementation project(':broker_lib')
     implementation project(':utils')
 
-    kapt "com.google.dagger:hilt-android-compiler:$hiltVersion"
+    kapt libs.hilt.androidCompiler
 }
 
 // Allow references to generated code

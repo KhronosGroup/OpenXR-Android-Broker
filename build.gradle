@@ -20,7 +20,6 @@ buildscript {
         androidxTestVersion = '1.6.1'
 
         materialVersion = '1.12.0'
-        hiltVersion = '2.51.1'
         aboutLibrariesVersion = '8.9.4'
     }
     dependencies {
