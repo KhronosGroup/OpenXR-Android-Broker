@@ -7,7 +7,7 @@ buildscript {
         defaultTargetSdkVersion = 34
 
         kotlinVersion = '1.9.25'
-        gradlePluginVersion = '8.2.0'
+        gradlePluginVersion = '8.4.1'
         desugarVersion = '2.0.4'
 
         androidxAnnotationVersion = '1.8.1'
