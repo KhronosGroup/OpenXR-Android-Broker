@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: BSL-1.0
 
 plugins {
-    id 'com.android.application'
-    id 'kotlin-android'
-    id 'com.diffplug.spotless'
+    alias libs.plugins.android.application
+    alias libs.plugins.kotlin.android
+    alias libs.plugins.spotless
 }
 
 android {
@@ -37,9 +37,9 @@ android {
 }
 
 dependencies {
-    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
-    implementation "androidx.core:core-ktx:$androidxCoreVersion"
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.coreKtx
+    implementation libs.kotlin.stdlib
     implementation project(':broker_lib')
     implementation project(':utils')
 

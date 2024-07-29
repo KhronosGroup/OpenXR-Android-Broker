@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: BSL-1.0
 
 plugins {
-    id 'com.android.application'
-    id 'com.diffplug.spotless'
+    alias libs.plugins.android.application
+    alias libs.plugins.spotless
 }
 
 android {
@@ -32,9 +32,9 @@ android {
 }
 
 dependencies {
-    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
-    implementation "androidx.constraintlayout:constraintlayout:$androidxConstraintLayoutVersion"
-    implementation "com.google.android.material:material:$materialVersion"
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.constraintlayout
+    implementation libs.material
     implementation project(':utils')
 }
 

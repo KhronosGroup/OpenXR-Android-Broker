@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: BSL-1.0
 
 plugins {
-    id 'com.android.library'
-    id 'kotlin-android'
-    id 'com.diffplug.spotless'
+    alias libs.plugins.android.library
+    alias libs.plugins.kotlin.android
+    alias libs.plugins.spotless
 }
 
 android {
@@ -36,15 +36,15 @@ android {
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
-    implementation "androidx.core:core-ktx:$androidxCoreVersion"
+    implementation libs.kotlin.stdlib
+    implementation libs.androidx.coreKtx
     api project(':utils')
 
-    androidTestImplementation "androidx.test:core:$androidxTestVersion"
-    androidTestImplementation "androidx.test:runner:$androidxTestVersion"
-    androidTestImplementation "androidx.test:rules:$androidxTestVersion"
-    androidTestImplementation "androidx.test.ext:truth:$androidxTestVersion"
-    androidTestImplementation 'com.google.truth:truth:1.4.4'
+    androidTestImplementation libs.androidx.test.core
+    androidTestImplementation libs.androidx.test.runner
+    androidTestImplementation libs.androidx.test.rules
+    androidTestImplementation libs.androidx.test.extTruth
+    androidTestImplementation libs.truth
 }
 
 spotless {

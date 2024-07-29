@@ -1,0 +1,55 @@
+# Copyright 2020-2024, Collabora, Ltd.
+# SPDX-License-Identifier: BSL-1.0
+[versions]
+kotlin = '1.9.25'
+androidGradlePlugin = '8.4.1'
+hilt = '2.51.1'
+
+# Version 7, in beta at last check, will fix the Gradle configuration cache warning.
+# Wait until it is out in non-beta before moving to use the cache.
+spotless = '6.25.0'
+
+material = '1.12.0'
+
+androidxAnnotation = '1.8.1'
+androidxAppCompat = '1.7.0'
+androidxConstraintLayout = '2.1.4'
+androidxCore = '1.13.1'
+androidxNavigation = '2.7.7'
+
+androidxTest = '1.6.1'
+truth = '1.4.4'
+
+aboutLibraries = '8.9.4'
+
+[libraries]
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-androidCompiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
+
+material = { module = "com.google.android.material:material", version.ref = "material" }
+
+androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "androidxAnnotation" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidxAppCompat" }
+androidx-coreKtx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
+androidx-navigation-fragmentKtx = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "androidxNavigation" }
+androidx-navigation-uiKtx = { module = "androidx.navigation:navigation-ui-ktx", version.ref = "androidxNavigation" }
+androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "androidxConstraintLayout" }
+
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTest" }
+androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTest" }
+androidx-test-rules = { module = "androidx.test:rules", version.ref = "androidxTest" }
+androidx-test-extTruth = { module = "androidx.test.ext:truth", version.ref = "androidxTest" }
+truth = { module = "com.google.truth:truth", version.ref = "truth" }
+
+aboutLibraries = { module = "com.mikepenz:aboutlibraries", version.ref = "aboutLibraries" }
+aboutLibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutLibraries" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
+android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
+hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
