@@ -21,7 +21,7 @@ androidxTest = '1.6.1'
 androidxTestTruth = '1.6.0'
 truth = '1.4.4'
 
-aboutLibraries = '8.9.4'
+aboutLibraries = "11.2.2"
 
 [libraries]
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
