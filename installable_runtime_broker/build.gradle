@@ -1,6 +1,9 @@
 // Copyright 2020-2024, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 
+import com.mikepenz.aboutlibraries.plugin.DuplicateMode
+import com.mikepenz.aboutlibraries.plugin.DuplicateRule
+
 plugins {
     alias libs.plugins.android.application
     alias libs.plugins.kotlin.android
@@ -93,6 +96,14 @@ dependencies {
 // Allow references to generated code
 kapt {
     correctErrorTypes true
+}
+
+aboutLibraries {
+    configPath = "config"
+    additionalLicenses = ["BSL-1.0", "CC-BY-4.0", "CC0-1.0"]
+    allowedLicenses = ["Apache-2.0", "BSL-1.0", "CC-BY-4.0", "CC0-1.0"]
+    duplicationMode = DuplicateMode.LINK
+    duplicationRule = DuplicateRule.SIMPLE
 }
 
 spotless {
