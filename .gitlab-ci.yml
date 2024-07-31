@@ -42,6 +42,7 @@ android:build:
      - sampleclient/build/outputs/apk/debug/sampleclient-debug.apk
      - installable_runtime_broker/build/outputs/apk/dev/debug/*
      - installable_runtime_broker/build/outputs/apk/dev/release/*
+     - installable_runtime_broker/build/outputs/mapping/devRelease/*
 
 # Do the build for releases
 release:build:
@@ -59,4 +60,5 @@ release:build:
   artifacts:
    paths:
      - installable_runtime_broker/build/outputs/apk/official/release/*
+     - installable_runtime_broker/build/outputs/mapping/officialRelease/*
      - installable_runtime_broker/build/outputs/bundle/officialRelease/*
