@@ -18,6 +18,7 @@ androidxCore = '1.13.1'
 androidxNavigation = '2.7.7'
 
 androidxTest = '1.6.1'
+androidxTestTruth = '1.6.0'
 truth = '1.4.4'
 
 aboutLibraries = '8.9.4'
@@ -39,7 +40,7 @@ androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayo
 androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTest" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTest" }
 androidx-test-rules = { module = "androidx.test:rules", version.ref = "androidxTest" }
-androidx-test-extTruth = { module = "androidx.test.ext:truth", version.ref = "androidxTest" }
+androidx-test-extTruth = { module = "androidx.test.ext:truth", version.ref = "androidxTestTruth" }
 truth = { module = "com.google.truth:truth", version.ref = "truth" }
 
 aboutLibraries = { module = "com.mikepenz:aboutlibraries", version.ref = "aboutLibraries" }
