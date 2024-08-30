@@ -52,7 +52,8 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
                 isDir = true
             }
             else -> {
-                Log.e(TAG, "UriMatch failed")
+                // may just be a feature we do not have yet, etc.
+                Log.i(TAG, "UriMatch failed on ${uri}")
                 return null
             }
         }
