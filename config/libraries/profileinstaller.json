@@ -1,0 +1,11 @@
+{
+  "uniqueId": "androidx.profileinstaller:profileinstaller",
+  "name": "Support Startup Profile Installer",
+  "developers": [
+    {
+      "name": "The Android Open Source Project"
+    }
+  ],
+  "website": "https://developer.android.com/jetpack/androidx/releases/profileinstaller",
+  "description": "Enables libraries to prepopulate ahead of time compilation traces to be read by ART."
+}
