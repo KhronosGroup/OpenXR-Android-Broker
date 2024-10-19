@@ -7,7 +7,9 @@ import org.khronos.openxr.runtime_broker.utils.BrokerContract
 
 enum class TableType {
     ActiveRuntime,
-    Functions
+    Functions,
+    ApiLayers,
+    ApiLayerFields
 }
 
 /** All data from a runtime broker content-provider URI, parsed out. */
@@ -22,8 +24,17 @@ class ParsedBrokerUri {
     /** OpenXR major version */
     @JvmField var majorVer = 0
 
-    /** The package name, only valid for tableType == TableType.Functions. */
+    /** Package name */
     @JvmField var packageName: String? = null
+
+    /** Layer name */
+    @JvmField var layerName: String? = null
+
+    /** Which type of API layers is requested. */
+    @JvmField var layerType = BrokerContract.LayerType.ImplicitLayer
+
+    /** which field of API layers is requested. */
+    @JvmField var fieldName = BrokerContract.ApiLayerFieldName.InstanceExtensions
 
     /** The ABI to get the runtime path for. */
     @JvmField var abi: String = Build.SUPPORTED_ABIS[0]

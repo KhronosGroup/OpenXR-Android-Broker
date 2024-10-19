@@ -40,15 +40,52 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
         var isDir = false
         val data = ParsedBrokerUri()
         data.brokerType = brokerType
+        Log.i(TAG, "uri is ${uri}")
         when (uriMatcher.match(uri)) {
             ActiveRuntimeItemCode -> data.tableType = TableType.ActiveRuntime
             ActiveRuntimeDirCode -> {
                 data.tableType = TableType.ActiveRuntime
                 isDir = true
             }
-            FunctionsItemCode -> data.tableType = TableType.Functions
-            FunctionsDirCode -> {
+            RuntimeFunctionsItemCode -> data.tableType = TableType.Functions
+            RuntimeFunctionsDirCode -> {
                 data.tableType = TableType.Functions
+                isDir = true
+            }
+            ImpApiLayerDirCode -> {
+                data.tableType = TableType.ApiLayers
+                data.layerType = BrokerContract.LayerType.ImplicitLayer
+                isDir = true
+            }
+            ExpApiLayerDirCode -> {
+                data.tableType = TableType.ApiLayers
+                data.layerType = BrokerContract.LayerType.ExplicitLayer
+                isDir = true
+            }
+            ApiLayerFunctionsItemCode -> {
+                data.tableType = TableType.ApiLayerFields
+                data.packageName = segments[5]
+                data.layerName = segments[6]
+                data.fieldName = BrokerContract.ApiLayerFieldName.Functions
+            }
+            ApiLayerFunctionsDirCode -> {
+                data.tableType = TableType.ApiLayerFields
+                data.packageName = segments[5]
+                data.layerName = segments[6]
+                data.fieldName = BrokerContract.ApiLayerFieldName.Functions
+                isDir = true
+            }
+            ApiLayerInstanceExtensionsItemCode -> {
+                data.tableType = TableType.ApiLayerFields
+                data.packageName = segments[5]
+                data.layerName = segments[6]
+                data.fieldName = BrokerContract.ApiLayerFieldName.InstanceExtensions
+            }
+            ApiLayerInstanceExtensionsDirCode -> {
+                data.tableType = TableType.ApiLayerFields
+                data.packageName = segments[5]
+                data.layerName = segments[6]
+                data.fieldName = BrokerContract.ApiLayerFieldName.InstanceExtensions
                 isDir = true
             }
             else -> {
@@ -71,7 +108,7 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
             data.row = ContentUris.parseId(uri).toInt()
         }
         if (data.tableType == TableType.Functions) {
-            // These continue .../runtimes/[packageName]
+            // These continue .../runtimes/[packageName] or .../api_layers/[packageName]
             data.packageName = segments[5]
         }
         return data
@@ -80,8 +117,14 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
     companion object {
         private const val ActiveRuntimeItemCode = 1
         private const val ActiveRuntimeDirCode = 2
-        private const val FunctionsItemCode = 3
-        private const val FunctionsDirCode = 4
+        private const val RuntimeFunctionsItemCode = 3
+        private const val RuntimeFunctionsDirCode = 4
+        private const val ImpApiLayerDirCode = 5
+        private const val ExpApiLayerDirCode = 6
+        private const val ApiLayerFunctionsItemCode = 7
+        private const val ApiLayerFunctionsDirCode = 8
+        private const val ApiLayerInstanceExtensionsItemCode = 9
+        private const val ApiLayerInstanceExtensionsDirCode = 10
         private const val TAG = "BrokerUriParser"
     }
 
@@ -92,14 +135,35 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
         val runtimeBasePath =
             "/${BrokerContract.BASE_PATH}/#/${BrokerContract.ABI_PATH}/*/${BrokerContract.RUNTIMES_PATH}"
         val activeRuntimeDirPath = "${runtimeBasePath}/${BrokerContract.ActiveRuntime.TABLE_PATH}"
-        Log.i(TAG, "activeRuntimeDirPath: $activeRuntimeDirPath")
         uriMatcher.addURI(authority, activeRuntimeDirPath, ActiveRuntimeDirCode)
         uriMatcher.addURI(authority, "${activeRuntimeDirPath}/#", ActiveRuntimeItemCode)
 
         val runtimeFunctionsDirPath = "${runtimeBasePath}/*/${BrokerContract.Functions.TABLE_PATH}"
-        Log.i(TAG, "runtimeFunctionsDirPath: $runtimeFunctionsDirPath")
-        uriMatcher.addURI(authority, runtimeFunctionsDirPath, FunctionsDirCode)
-        uriMatcher.addURI(authority, "${runtimeFunctionsDirPath}/#", FunctionsItemCode)
+        uriMatcher.addURI(authority, runtimeFunctionsDirPath, RuntimeFunctionsItemCode)
+        uriMatcher.addURI(authority, "${runtimeFunctionsDirPath}/#", RuntimeFunctionsDirCode)
+
+        val apiLayerBasePath =
+            "/${BrokerContract.BASE_PATH}/#/${BrokerContract.ABI_PATH}/*/${BrokerContract.API_LAYERS_PATH}"
+        val impApiLayerDirPath = "${apiLayerBasePath}/${BrokerContract.IMP_TABLE_PATH}"
+        uriMatcher.addURI(authority, impApiLayerDirPath, ImpApiLayerDirCode)
+        val expApiLayerDirPath = "${apiLayerBasePath}/${BrokerContract.EXP_TABLE_PATH}"
+        uriMatcher.addURI(authority, expApiLayerDirPath, ExpApiLayerDirCode)
+        val apiLayerFunctionsDirPath =
+            "${apiLayerBasePath}/*/*/${BrokerContract.Functions.TABLE_PATH}"
+        uriMatcher.addURI(authority, apiLayerFunctionsDirPath, ApiLayerFunctionsDirCode)
+        uriMatcher.addURI(authority, "${apiLayerFunctionsDirPath}/#", ApiLayerFunctionsItemCode)
+        val apiLayerInstanceExtensionDirPath =
+            "${apiLayerBasePath}/*/*/${BrokerContract.InstanceExtensions.TABLE_PATH}"
+        uriMatcher.addURI(
+            authority,
+            apiLayerInstanceExtensionDirPath,
+            ApiLayerInstanceExtensionsDirCode
+        )
+        uriMatcher.addURI(
+            authority,
+            "${apiLayerInstanceExtensionDirPath}/#",
+            ApiLayerInstanceExtensionsItemCode
+        )
     }
 }
 

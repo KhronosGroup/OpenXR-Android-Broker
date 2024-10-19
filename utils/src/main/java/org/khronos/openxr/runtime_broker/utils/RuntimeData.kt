@@ -49,6 +49,14 @@ class RuntimeData {
     val majorVersion: Long
 
     /**
+     * The authority used to indentify chosen active runtime.
+     *
+     * Indicated by the "org.khronos.openxr.OpenXRRuntime.ApiLayerAuthority" meta-data string value
+     * on the "org.khronos.openxr.OpenXRRuntimeService" service manifest.
+     */
+    val apiLayerAuthority: String?
+
+    /**
      * A map of function names to symbol names, akin to the object of the same name in the JSON
      * manifest format.
      *
@@ -76,6 +84,7 @@ class RuntimeData {
      * @param nativeLibraryDir Full path to the directory containing the .so file
      * @param soFilename the filename of the .so file containing the runtime entry points
      * @param majorVersion the major version of OpenXR implemented
+     * @param apiLayerAuthority the authority to identify content provider in specific runtime
      * @param functions Function name map
      * @param brokerType What type of broker returns this. If null, the default (installable) is
      *   assumed.
@@ -85,6 +94,7 @@ class RuntimeData {
         nativeLibraryDir: String,
         soFilename: String,
         majorVersion: Int,
+        apiLayerAuthority: String?,
         functions: Map<String, String>,
         brokerType: BrokerType?
     ) {
@@ -93,6 +103,7 @@ class RuntimeData {
         this.nativeLibraryDir = nativeLibraryDir
         this.soFilename = soFilename
         this.majorVersion = majorVersion.toLong()
+        this.apiLayerAuthority = apiLayerAuthority
         this.functions = functions
         if (brokerType == null) {
             this.brokerType = BrokerType.RuntimeBroker
@@ -108,6 +119,7 @@ class RuntimeData {
      * @param nativeLibraryDir Full path to the directory containing the .so file
      * @param soFilename the filename of the .so file containing the runtime entry points
      * @param majorVersion the major version of OpenXR implemented
+     * @param apiLayerAuthority the authority to identify content provider in specific runtime
      * @param functions Function name map
      * @param brokerType What type of broker returns this. If null, the default (installable) is
      *   assumed.
@@ -117,6 +129,7 @@ class RuntimeData {
         nativeLibraryDir: String,
         soFilename: String,
         majorVersion: Int,
+        apiLayerAuthority: String?,
         functions: Map<String, String>,
         brokerType: BrokerType?
     ) {
@@ -125,6 +138,7 @@ class RuntimeData {
         this.nativeLibraryDir = nativeLibraryDir
         this.soFilename = soFilename
         this.majorVersion = majorVersion.toLong()
+        this.apiLayerAuthority = apiLayerAuthority
         this.functions = functions
         if (brokerType == null) {
             this.brokerType = BrokerType.RuntimeBroker
@@ -138,6 +152,8 @@ class RuntimeData {
 
         private const val soMetadataName = "org.khronos.openxr.OpenXRRuntime.SoFilename"
         private const val versionMetadataName = "org.khronos.openxr.OpenXRRuntime.MajorVersion"
+        private const val apiLayerAuthorityName =
+            "org.khronos.openxr.OpenXRRuntime.ApiLayerAuthority"
         private const val functionsMetadataPrefix = "org.khronos.openxr.OpenXRRuntime.Functions."
         private val functionNameRegex = Pattern.compile("xr[A-Z]([a-z0-9]*)([0-9A-Z]([a-z0-9]*))*")
 
@@ -213,12 +229,18 @@ class RuntimeData {
             if (!bundle.containsKey(versionMetadataName)) {
                 return null
             }
+            if (!bundle.containsKey(apiLayerAuthorityName)) {
+                Log.e(TAG, "Cannot find apiLayerAuthority from chosen active runtime.")
+                return null
+            }
             val functions = getFunctionsMap(bundle)
+            val authority = bundle.getString(apiLayerAuthorityName)
             return RuntimeData(
                 info,
                 getAbiNativeLibraryDir(applicationInfo, abi, bundle.getString(soMetadataName)!!),
                 bundle.getString(soMetadataName)!!,
                 bundle.getInt(versionMetadataName),
+                authority,
                 functions,
                 null
             )
