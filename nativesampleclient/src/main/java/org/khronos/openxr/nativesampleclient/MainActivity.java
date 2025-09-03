@@ -35,11 +35,6 @@ public class MainActivity extends AppCompatActivity {
             Log.w(TAG, String.format("Exception! %s", msg), e);
             return;
         }
-        if (msg == null) {
-            Log.i(TAG, "Null message!");
-            textView.setText("Null message!");
-            return;
-        }
         Log.i(TAG, "Message: " + msg);
         textView.setText(msg);
     }

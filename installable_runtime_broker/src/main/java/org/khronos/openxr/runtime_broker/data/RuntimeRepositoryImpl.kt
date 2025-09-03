@@ -4,6 +4,7 @@ package org.khronos.openxr.runtime_broker.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import javax.inject.Inject
 import org.khronos.openxr.broker_lib.OpenXRLoaderUtils
@@ -55,13 +56,13 @@ class RuntimeRepositoryImpl @Inject constructor(private val context: Context) : 
     }
 
     override fun updateRuntimeSelection(packageName: String, selected: Boolean) {
-        val editor = getPreference(context).edit()
-        if (selected) {
-            editor.putString(PREFERENCE_KEY_SELECTED, packageName)
-        } else {
-            editor.remove(PREFERENCE_KEY_SELECTED)
+        getPreference(context).edit {
+            if (selected) {
+                putString(PREFERENCE_KEY_SELECTED, packageName)
+            } else {
+                remove(PREFERENCE_KEY_SELECTED)
+            }
         }
-        editor.apply()
     }
 
     private fun getPreference(context: Context): SharedPreferences {

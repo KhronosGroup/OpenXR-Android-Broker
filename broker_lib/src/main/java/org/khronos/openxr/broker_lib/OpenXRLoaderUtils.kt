@@ -27,7 +27,7 @@ import org.khronos.openxr.runtime_broker.utils.RuntimeData
  */
 object OpenXRLoaderUtils {
     private const val TAG = "OpenXRLoaderUtils"
-    const val serviceName = "org.khronos.openxr.OpenXRRuntimeService"
+    @Suppress("ConstPropertyName") const val serviceName = "org.khronos.openxr.OpenXRRuntimeService"
 
     /**
      * Find all installed OpenXR runtimes, even inactive ones.
@@ -55,7 +55,7 @@ object OpenXRLoaderUtils {
                 intent,
                 PackageManager.GET_META_DATA + PackageManager.GET_SHARED_LIBRARY_FILES,
             )
-        if (resolutions.size == 0) {
+        if (resolutions.isEmpty()) {
             Log.w(TAG, "got no services for our intent.")
             return null
         }

@@ -13,6 +13,7 @@ import org.khronos.openxr.runtime_broker.utils.BrokerContract
  *
  * This stores some state to speed matching, so it is a class instead of just a free function.
  */
+@Suppress("unused")
 sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) {
 
     /**
@@ -53,7 +54,7 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
             }
             else -> {
                 // may just be a feature we do not have yet, etc.
-                Log.i(TAG, "UriMatch failed on ${uri}")
+                Log.i(TAG, "UriMatch failed on $uri")
                 return null
             }
         }
@@ -78,6 +79,7 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
         return data
     }
 
+    @Suppress("unused")
     companion object {
         private const val ActiveRuntimeItemCode = 1
         private const val ActiveRuntimeDirCode = 2
