@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-        Copyright 2023-2024, The Khronos Group Inc.
+        Copyright 2023-2025, The Khronos Group Inc.
         SPDX-License-Identifier: CC-BY-4.0
     -->
     <string name="aboutLibraries_showLicense">true</string>
@@ -10,7 +10,7 @@
     <string name="aboutLibraries_description_showIcon">true</string>
     <string name="aboutLibraries_description_showVersion">true</string>
     <string name="aboutLibraries_description_text">
-        <![CDATA[Connecting OpenXR experiences to your OpenXR runtime.<br /><br /><a href="https://khronos.org/openxr">Learn more about OpenXR</a><br /><br />The OpenXR Runtime Broker does not collect any data. <a href="https://gitlab.freedesktop.org/monado/utilities/openxr-android-broker/-/blob/main/PRIVACY.md?ref_type=heads">Learn more about privacy, the OpenXR Runtime Broker, and Android.</a><br /><br />Application:<br />Copyright 2023-2024, The Khronos Group Inc.<br />Copyright 2020-2024, Collabora, Ltd.<br />Copyright 2021, Qualcomm Innovation Center, Inc.<br /><br />OpenXR™ and the OpenXR logo are trademarks owned by The Khronos Group Inc. and are registered as a trademark in China, the European Union, Japan and the United Kingdom.<br /><br />Khronos and the Khronos Group logo are registered trademarks of the Khronos Group Inc.<br /><br />The following open source libraries are or may be incorporated into this software.]]>
+        <![CDATA[Connecting OpenXR experiences to your OpenXR runtime.<br /><br /><a href="https://khronos.org/openxr">Learn more about OpenXR</a><br /><br />The OpenXR Runtime Broker does not collect any data. <a href="https://gitlab.freedesktop.org/monado/utilities/openxr-android-broker/-/blob/main/PRIVACY.md?ref_type=heads">Learn more about privacy, the OpenXR Runtime Broker, and Android.</a><br /><br />Application:<br />Copyright 2023-2025, The Khronos Group Inc.<br />Copyright 2020-2025, Collabora, Ltd.<br />Copyright 2021, Qualcomm Innovation Center, Inc.<br /><br />OpenXR™ and the OpenXR logo are trademarks owned by The Khronos Group Inc. and are registered as a trademark in China, the European Union, Japan and the United Kingdom.<br /><br />Khronos and the Khronos Group logo are registered trademarks of the Khronos Group Inc.<br /><br />The following open source libraries are or may be incorporated into this software.]]>
     </string>
 
     <string name="aboutLibraries_description_special1_name">Details</string>

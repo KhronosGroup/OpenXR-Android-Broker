@@ -37,7 +37,7 @@ class RuntimeChooserFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         setHasOptionsMenu(true)
         _binding = FragmentRuntimeChooserBinding.inflate(inflater, container, false)

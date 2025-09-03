@@ -1,4 +1,4 @@
-// Copyright 2020-2024, Collabora, Ltd.
+// Copyright 2020-2025, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 
 plugins {
@@ -8,12 +8,12 @@ plugins {
 }
 
 android {
-    namespace 'org.khronos.openxr.runtime_broker.utils'
-    compileSdk 34
+    namespace = 'org.khronos.openxr.runtime_broker.utils'
+    compileSdkVersion = 36
 
     defaultConfig {
         minSdkVersion 24
-        targetSdk defaultTargetSdkVersion
+        targetSdkVersion 36
     }
 
     buildTypes {

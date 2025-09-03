@@ -1,29 +1,38 @@
-# Copyright 2020-2024, Collabora, Ltd.
+# Copyright 2020-2025, Collabora, Ltd.
 # SPDX-License-Identifier: BSL-1.0
 [versions]
-kotlin = '1.9.25'
-androidGradlePlugin = '8.4.1'
-hilt = '2.51.1'
+kotlin = "2.2.10"
+androidGradlePlugin = "8.12.2"
+hilt = "2.57.1"
 
-# Version 7, in beta at last check, will fix the Gradle configuration cache warning.
-# Wait until it is out in non-beta before moving to use the cache.
-spotless = '6.25.0'
+desugar_jdk_libs = "2.1.5"
+
+cardview = "1.0.0"
+lifecycleViewmodelKtx = "2.9.3"
+preferenceKtx = "1.2.1"
+recyclerview = "1.4.0"
+spotless = '7.2.1'
 
 material = '1.12.0'
 
-androidxAnnotation = '1.8.1'
-androidxAppCompat = '1.7.0'
-androidxConstraintLayout = '2.1.4'
-androidxCore = '1.13.1'
-androidxNavigation = '2.7.7'
+androidxAnnotation = "1.9.1"
+androidxAppCompat = "1.7.1"
+androidxConstraintLayout = "2.2.1"
+androidxCore = "1.17.0"
+androidxNavigation = "2.9.3"
 
-androidxTest = '1.6.1'
-androidxTestTruth = '1.6.0'
+androidxTest = "1.7.0"
+androidxTestTruth = "1.7.0"
 truth = '1.4.4'
 
-aboutLibraries = "11.2.2"
+aboutLibraries = "11.6.3"
 
 [libraries]
+androidx-cardview = { module = "androidx.cardview:cardview", version.ref = "cardview" }
+androidx-lifecycle-viewmodelKtx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtx" }
+androidx-preferenceKtx = { module = "androidx.preference:preference-ktx", version.ref = "preferenceKtx" }
+androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
+desugarJdkLibs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-androidCompiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }

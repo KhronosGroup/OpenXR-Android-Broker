@@ -31,7 +31,7 @@ class InstallableRuntimeChooser : RuntimeChooser {
         val entryPoint =
             EntryPointAccessors.fromApplication(
                 context.applicationContext,
-                RepositoryEntryPoint::class.java
+                RepositoryEntryPoint::class.java,
             )
 
         val selected = entryPoint.runtimeRepository().getSelectedRuntime()

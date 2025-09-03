@@ -37,7 +37,7 @@ abstract class AbstractRuntimeBroker : ContentProvider() {
         projection: Array<String>?,
         selection: String?,
         selectionArgs: Array<String>?,
-        sortOrder: String?
+        sortOrder: String?,
     ): Cursor? {
         require((selection == null && selectionArgs == null)) { "selection not supported" }
         require(sortOrder == null) { "sortOrder not supported" }
@@ -56,7 +56,7 @@ abstract class AbstractRuntimeBroker : ContentProvider() {
                 runtimeChooser.getActiveRuntime(
                     context!!.applicationContext,
                     parsed.majorVer,
-                    parsed.abi
+                    parsed.abi,
                 )
             // This table is allowed to have more than one row,
             // to provide multiple ways of accessing the runtime so file.
@@ -111,7 +111,7 @@ abstract class AbstractRuntimeBroker : ContentProvider() {
         uri: Uri,
         values: ContentValues?,
         selection: String?,
-        selectionArgs: Array<String>?
+        selectionArgs: Array<String>?,
     ): Int {
         return 0
     }
@@ -140,7 +140,7 @@ abstract class AbstractRuntimeBroker : ContentProvider() {
                 "vnd.android.cursor.%s/vnd.%s.%s",
                 if (isDir) "dir" else "item",
                 BrokerContract.AUTHORITY,
-                table
+                table,
             )
         }
     }

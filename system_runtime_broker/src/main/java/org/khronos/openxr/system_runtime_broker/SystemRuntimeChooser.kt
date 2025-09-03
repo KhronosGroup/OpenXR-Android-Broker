@@ -40,7 +40,7 @@ class SystemRuntimeChooser : RuntimeChooser {
         val packages =
             listOf(
                 "org.freedesktop.monado.openxr_runtime.out_of_process",
-                "org.freedesktop.monado.openxr_runtime.in_process"
+                "org.freedesktop.monado.openxr_runtime.in_process",
             )
     }
 }

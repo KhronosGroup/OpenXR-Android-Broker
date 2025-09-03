@@ -13,13 +13,13 @@ private fun getRuntimeFunctions(
     context: Context,
     majorVersion: Int,
     abi: String,
-    pkg: String
+    pkg: String,
 ): Map<String, String> {
     val uri = BrokerContract.Functions.makeContentUri(type, majorVersion, abi, pkg)
     val projection =
         arrayOf(
             BrokerContract.Functions.Columns.FUNCTION_NAME,
-            BrokerContract.Functions.Columns.SYMBOL_NAME
+            BrokerContract.Functions.Columns.SYMBOL_NAME,
         )
     val cursor: Cursor =
         context.contentResolver.query(uri, projection, null, null, null) ?: return mapOf()
@@ -39,14 +39,14 @@ fun getRuntimeFromContentProvider(
     type: BrokerContract.BrokerType,
     context: Context,
     majorVersion: Int,
-    abi: String
+    abi: String,
 ): RuntimeData? {
     val projection =
         arrayOf(
             Columns.PACKAGE_NAME,
             Columns.NATIVE_LIB_DIR,
             Columns.SO_FILENAME,
-            Columns.HAS_FUNCTIONS
+            Columns.HAS_FUNCTIONS,
         )
 
     val uri = BrokerContract.ActiveRuntime.makeContentUri(type, majorVersion, abi)

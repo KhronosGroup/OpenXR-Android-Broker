@@ -53,7 +53,7 @@ object OpenXRLoaderUtils {
         val resolutions =
             packageManager.queryIntentServices(
                 intent,
-                PackageManager.GET_META_DATA + PackageManager.GET_SHARED_LIBRARY_FILES
+                PackageManager.GET_META_DATA + PackageManager.GET_SHARED_LIBRARY_FILES,
             )
         if (resolutions.size == 0) {
             Log.w(TAG, "got no services for our intent.")
@@ -64,7 +64,7 @@ object OpenXRLoaderUtils {
             Log.i(
                 TAG,
                 "Considering intent service resolution: " +
-                    resolveInfo.serviceInfo.applicationInfo.packageName
+                    resolveInfo.serviceInfo.applicationInfo.packageName,
             )
             val runtimeData = RuntimeData.fromIntentResolveInfo(resolveInfo, abi)
             runtimeData ?: continue
@@ -74,8 +74,8 @@ object OpenXRLoaderUtils {
                     "Runtime SO for %s is '%s', OpenXR major version %d",
                     resolveInfo.serviceInfo.applicationInfo.packageName,
                     runtimeData.soFilename,
-                    runtimeData.majorVersion
-                )
+                    runtimeData.majorVersion,
+                ),
             )
             runtimes.add(runtimeData)
         }

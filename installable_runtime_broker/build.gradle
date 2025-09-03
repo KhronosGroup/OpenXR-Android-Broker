@@ -1,4 +1,4 @@
-// Copyright 2020-2024, Collabora, Ltd.
+// Copyright 2020-2025, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 
 import com.mikepenz.aboutlibraries.plugin.DuplicateMode
@@ -14,15 +14,15 @@ plugins {
 }
 
 android {
-    namespace 'org.khronos.openxr.runtime_broker'
-    compileSdk 34
+    namespace = 'org.khronos.openxr.runtime_broker'
+    compileSdkVersion = 36
 
     defaultConfig {
         applicationId "org.khronos.openxr.runtime_broker"
-        minSdk 24
-        targetSdk defaultTargetSdkVersion
+        minSdkVersion 24
+        targetSdkVersion 36
         versionCode 5
-        versionName "0.9.3"
+        versionName "1.0.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
@@ -49,7 +49,7 @@ android {
     }
     compileOptions {
         // Flag to enable support for the new language APIs
-        coreLibraryDesugaringEnabled true
+        coreLibraryDesugaringEnabled = true
 
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
@@ -58,11 +58,11 @@ android {
         jvmTarget = JavaVersion.VERSION_1_8.toString()
     }
     buildFeatures {
-        viewBinding true
-        dataBinding true
+        viewBinding = true
+        dataBinding = true
     }
     dependenciesInfo {
-        includeInApk false
+        includeInApk = false
     }
 }
 
@@ -72,16 +72,16 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KaptGenerateStubs).configureEac
 }
 
 dependencies {
-    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.4"
+    coreLibraryDesugaring libs.desugarJdkLibs
     implementation libs.androidx.appcompat
-    implementation "androidx.cardview:cardview:1.0.0"
+    implementation libs.androidx.cardview
     implementation libs.androidx.constraintlayout
     implementation libs.androidx.coreKtx
-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.4"
+    implementation libs.androidx.lifecycle.viewmodelKtx
     implementation libs.androidx.navigation.fragmentKtx
     implementation libs.androidx.navigation.uiKtx
-    implementation "androidx.preference:preference-ktx:1.2.1"
-    implementation "androidx.recyclerview:recyclerview:1.3.2"
+    implementation libs.androidx.preferenceKtx
+    implementation libs.androidx.recyclerview
     implementation libs.material
     implementation libs.kotlin.stdlib
     implementation libs.hilt.android
@@ -95,7 +95,7 @@ dependencies {
 
 // Allow references to generated code
 kapt {
-    correctErrorTypes true
+    correctErrorTypes = true
 }
 
 aboutLibraries {
@@ -104,6 +104,7 @@ aboutLibraries {
     allowedLicenses = ["Apache-2.0", "BSL-1.0", "CC-BY-4.0", "CC0-1.0"]
     duplicationMode = DuplicateMode.LINK
     duplicationRule = DuplicateRule.SIMPLE
+    prettyPrint = true
 }
 
 spotless {

@@ -86,7 +86,7 @@ class RuntimeData {
         soFilename: String,
         majorVersion: Int,
         functions: Map<String, String>,
-        brokerType: BrokerType?
+        brokerType: BrokerType?,
     ) {
         serviceInfo = null
         this.packageName = packageName
@@ -118,7 +118,7 @@ class RuntimeData {
         soFilename: String,
         majorVersion: Int,
         functions: Map<String, String>,
-        brokerType: BrokerType?
+        brokerType: BrokerType?,
     ) {
         this.serviceInfo = serviceInfo
         packageName = serviceInfo.packageName
@@ -220,14 +220,14 @@ class RuntimeData {
                 bundle.getString(soMetadataName)!!,
                 bundle.getInt(versionMetadataName),
                 functions,
-                null
+                null,
             )
         }
 
         private fun getAbiNativeLibraryDir(
             applicationInfo: ApplicationInfo,
             abi: String,
-            soMetadataName: String
+            soMetadataName: String,
         ): String {
             val extractNativeLibDir = applicationInfo.nativeLibraryDir
             val soFile = File(extractNativeLibDir + File.separator + soMetadataName)

@@ -1,0 +1,11 @@
+{
+  "uniqueId": "androidx.core:core-viewtree",
+  "name": "Core ViewTree",
+  "developers": [
+    {
+      "name": "The Android Open Source Project"
+    }
+  ],
+  "description": "Provides ViewTree extensions packaged for use by other core androidx libraries.",
+  "website": "https://developer.android.com/jetpack/androidx/releases/core#core-viewtree-1.0.0"
+}
