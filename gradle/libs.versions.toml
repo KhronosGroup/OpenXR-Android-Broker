@@ -1,27 +1,25 @@
 # Copyright 2020-2025, Collabora, Ltd.
 # SPDX-License-Identifier: BSL-1.0
 [versions]
-kotlin = '1.9.25'
+kotlin = "2.2.10"
 androidGradlePlugin = "8.12.2"
-hilt = '2.51.1'
+hilt = "2.57.1"
 
-# Version 7, in beta at last check, will fix the Gradle configuration cache warning.
-# Wait until it is out in non-beta before moving to use the cache.
-spotless = '6.25.0'
+spotless = '7.2.1'
 
 material = '1.12.0'
 
-androidxAnnotation = '1.8.1'
-androidxAppCompat = '1.7.0'
-androidxConstraintLayout = '2.1.4'
-androidxCore = '1.13.1'
-androidxNavigation = '2.7.7'
+androidxAnnotation = "1.9.1"
+androidxAppCompat = "1.7.1"
+androidxConstraintLayout = "2.2.1"
+androidxCore = "1.17.0"
+androidxNavigation = "2.9.3"
 
-androidxTest = '1.6.1'
-androidxTestTruth = '1.6.0'
+androidxTest = "1.7.0"
+androidxTestTruth = "1.7.0"
 truth = '1.4.4'
 
-aboutLibraries = "11.2.2"
+aboutLibraries = "11.6.0"
 
 [libraries]
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
