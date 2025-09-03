@@ -33,10 +33,10 @@ class SystemRuntimeChooser : RuntimeChooser {
     }
 
     companion object {
-        // single possible runtime package name
-        val apk = "org.freedesktop.monado.openxr_runtime.out_of_process"
+        // Example: single possible runtime package name
+        // const val apk = "org.freedesktop.monado.openxr_runtime.out_of_process"
 
-        // Multiple possible runtime package names, in order of preference
+        // Example: Multiple possible runtime package names, in order of preference
         val packages =
             listOf(
                 "org.freedesktop.monado.openxr_runtime.out_of_process",
