@@ -41,8 +41,7 @@ abstract class AbstractRuntimeBroker : ContentProvider() {
     ): Cursor? {
         require((selection == null && selectionArgs == null)) { "selection not supported" }
         require(sortOrder == null) { "sortOrder not supported" }
-        val parsed: ParsedBrokerUri =
-            parser.parse(uri) ?: throw IllegalArgumentException("Could not parse URI $uri")
+        val parsed: ParsedBrokerUri = parser.parse(uri) ?: return null
         return when (parsed.tableType) {
             TableType.ActiveRuntime -> queryActiveRuntime(parsed, projection)
             TableType.Functions -> queryFunctions(parsed, projection)
