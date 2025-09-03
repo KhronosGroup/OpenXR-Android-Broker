@@ -19,8 +19,8 @@ android {
 
     defaultConfig {
         applicationId "org.khronos.openxr.runtime_broker"
-        minSdk 24
-        targetSdk 36
+        minSdkVersion 24
+        targetSdkVersion 36
         versionCode 5
         versionName "1.0.0"
 
@@ -104,6 +104,7 @@ aboutLibraries {
     allowedLicenses = ["Apache-2.0", "BSL-1.0", "CC-BY-4.0", "CC0-1.0"]
     duplicationMode = DuplicateMode.LINK
     duplicationRule = DuplicateRule.SIMPLE
+    prettyPrint = true
 }
 
 spotless {
