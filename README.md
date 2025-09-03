@@ -1,7 +1,7 @@
 # OpenXR™ Runtime Broker for Android™
 
 <!--
-Copyright 2022, Collabora, Ltd.
+Copyright 2022-2025, Collabora, Ltd.
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
@@ -30,7 +30,7 @@ The following projects are included in this repository:
 ## "Installable" Runtime Broker - `installable_runtime_broker/`
 
 This is an Android application that is meant to be **released only by the
-working group**. It is or will be published to app markets, as well as released
+working group**. It is published to app markets, as well as released
 as a signed APK. Its user-facing purpose is to allow users to select and
 authorize an OpenXR runtime that did not ship with their device (for plug-in
 viewers, slide-in headsets, and similar). The OpenXR Loader contacts a Content
