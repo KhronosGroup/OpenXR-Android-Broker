@@ -3,6 +3,7 @@
 package org.khronos.openxr.runtime_broker.utils
 
 import android.content.ComponentName
+import android.content.pm.ApplicationInfo
 import android.content.pm.ResolveInfo
 import android.content.pm.ServiceInfo
 import android.os.Bundle
@@ -135,6 +136,7 @@ class RuntimeData {
         packageName = serviceInfo.packageName
         this.sourceDir = null
         this.nativeLibraryDir = nativeLibraryDir
+        this.alternateNativeLibraryDir = alternateNativeLibraryDir
         this.soFilename = soFilename
         this.majorVersion = majorVersion.toLong()
         this.functions = functions
