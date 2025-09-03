@@ -42,7 +42,7 @@ class RuntimeRepositoryImpl @Inject constructor(private val context: Context) : 
             majorVersion,
             packageInfo.firstInstallTime,
             packageInfo.lastUpdateTime,
-            isSelected(packageName)
+            isSelected(packageName),
         )
     }
 

@@ -22,7 +22,7 @@ constructor(private val runtimeRepository: RuntimeRepository) : ViewModel() {
     fun updateSelection(runtimeInformation: RuntimeInformation) {
         runtimeRepository.updateRuntimeSelection(
             runtimeInformation.packageName,
-            runtimeInformation.selected
+            runtimeInformation.selected,
         )
         load()
     }

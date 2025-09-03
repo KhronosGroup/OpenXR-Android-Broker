@@ -12,7 +12,7 @@ import org.khronos.openxr.runtime_broker.utils.RuntimeData
 
 internal class ActiveRuntimeCursorBuilder(
     private val runtimes: List<RuntimeData>?,
-    projection: Array<String>
+    projection: Array<String>,
 ) {
     companion object {
         private val columnFillerHashMap = HashMap<String, ColumnFiller?>()

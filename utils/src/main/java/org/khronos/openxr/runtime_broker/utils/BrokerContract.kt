@@ -31,7 +31,7 @@ object BrokerContract {
 
     enum class BrokerType {
         RuntimeBroker,
-        SystemRuntimeBroker
+        SystemRuntimeBroker,
     }
 
     /**
@@ -130,7 +130,7 @@ object BrokerContract {
             brokerType: BrokerType?,
             majorVer: Int,
             packageName: String?,
-            abi: String?
+            abi: String?,
         ): Uri {
             val builder = Uri.Builder()
             builder

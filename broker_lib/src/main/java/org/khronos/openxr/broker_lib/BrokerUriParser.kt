@@ -25,14 +25,14 @@ sealed class BrokerUriParser(private val brokerType: BrokerContract.BrokerType) 
         if (BrokerContract.CONTENT_SCHEME != uri.scheme) {
             Log.w(
                 TAG,
-                "URI scheme was not the expected '${BrokerContract.CONTENT_SCHEME}': ${uri.scheme}"
+                "URI scheme was not the expected '${BrokerContract.CONTENT_SCHEME}': ${uri.scheme}",
             )
             return null
         }
         if (uri.authority != authority) {
             Log.w(
                 TAG,
-                "URI authority was not the expected value ${authority}, but instead: ${uri.authority}"
+                "URI authority was not the expected value ${authority}, but instead: ${uri.authority}",
             )
             return null
         }

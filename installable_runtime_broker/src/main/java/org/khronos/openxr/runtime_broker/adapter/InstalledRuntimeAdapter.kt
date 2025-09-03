@@ -17,14 +17,14 @@ class InstalledRuntimeAdapter :
     private class RuntimeInformationDiffCallback : DiffUtil.ItemCallback<RuntimeInformation>() {
         override fun areItemsTheSame(
             oldItem: RuntimeInformation,
-            newItem: RuntimeInformation
+            newItem: RuntimeInformation,
         ): Boolean {
             return oldItem.packageName == newItem.packageName
         }
 
         override fun areContentsTheSame(
             oldItem: RuntimeInformation,
-            newItem: RuntimeInformation
+            newItem: RuntimeInformation,
         ): Boolean {
             return oldItem.applicationName == newItem.applicationName &&
                 oldItem.majorVersion == newItem.majorVersion &&
@@ -34,7 +34,7 @@ class InstalledRuntimeAdapter :
 
     class TwoLineViewHolder(
         private val binding: ListitemTwoLineBinding,
-        private var itemClickListener: OnItemClickListener<RuntimeInformation>? = null
+        private var itemClickListener: OnItemClickListener<RuntimeInformation>? = null,
     ) : RecyclerView.ViewHolder(binding.root) {
         init {
             binding.root.setOnClickListener {
@@ -53,7 +53,7 @@ class InstalledRuntimeAdapter :
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TwoLineViewHolder {
         return TwoLineViewHolder(
             ListitemTwoLineBinding.inflate(LayoutInflater.from(parent.context), parent, false),
-            itemClickListener
+            itemClickListener,
         )
     }
 

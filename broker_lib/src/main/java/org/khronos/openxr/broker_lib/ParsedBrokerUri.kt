@@ -7,7 +7,7 @@ import org.khronos.openxr.runtime_broker.utils.BrokerContract
 
 enum class TableType {
     ActiveRuntime,
-    Functions
+    Functions,
 }
 
 /** All data from a runtime broker content-provider URI, parsed out. */
