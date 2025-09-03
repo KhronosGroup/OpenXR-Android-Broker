@@ -14,15 +14,15 @@ plugins {
 }
 
 android {
-    namespace 'org.khronos.openxr.runtime_broker'
-    compileSdk 34
+    namespace = 'org.khronos.openxr.runtime_broker'
+    compileSdkVersion = 36
 
     defaultConfig {
         applicationId "org.khronos.openxr.runtime_broker"
         minSdk 24
         targetSdk defaultTargetSdkVersion
         versionCode 5
-        versionName "0.9.3"
+        versionName "1.0.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
@@ -49,7 +49,7 @@ android {
     }
     compileOptions {
         // Flag to enable support for the new language APIs
-        coreLibraryDesugaringEnabled true
+        coreLibraryDesugaringEnabled = true
 
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
@@ -58,11 +58,11 @@ android {
         jvmTarget = JavaVersion.VERSION_1_8.toString()
     }
     buildFeatures {
-        viewBinding true
-        dataBinding true
+        viewBinding = true
+        dataBinding = true
     }
     dependenciesInfo {
-        includeInApk false
+        includeInApk = false
     }
 }
 
@@ -95,7 +95,7 @@ dependencies {
 
 // Allow references to generated code
 kapt {
-    correctErrorTypes true
+    correctErrorTypes = true
 }
 
 aboutLibraries {

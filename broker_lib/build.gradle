@@ -8,15 +8,14 @@ plugins {
 }
 
 android {
-    compileSdk 34
-    namespace 'org.khronos.openxr.broker_lib'
+    compileSdkVersion = 36
+    namespace = 'org.khronos.openxr.broker_lib'
     defaultConfig {
         minSdkVersion 24
         targetSdkVersion defaultTargetSdkVersion
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
-    namespace 'org.khronos.openxr.broker_lib'
 
     buildTypes {
         release {
