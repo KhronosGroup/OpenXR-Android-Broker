@@ -68,7 +68,7 @@ abstract class AbstractRuntimeBroker : ContentProvider() {
                 } else {
                     Log.i(
                         TAG,
-                        "Returning runtime (row ${row}):  ${runtime.nativeLibraryDir}  ${runtime.sourceDir}  ${runtime.soFilename}",
+                        "Returning runtime (row ${row}):  ${runtime.nativeLibraryDir}  ${runtime.soFilename}",
                     )
                     runtimeCursorBuilder.addRow(row, runtime)
                 }

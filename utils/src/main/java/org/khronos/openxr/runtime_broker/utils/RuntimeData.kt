@@ -25,19 +25,11 @@ class RuntimeData {
     /** The package name associated with the runtime */
     val packageName: String
 
-    /** The full path to the base APK, if applicable */
-    val sourceDir: String?
-
     /** The native library directory, suitable only for a single ABI. */
     val nativeLibraryDir: String
 
     /** Alternate native library directory, using the ability of dlopen to open inside of APKs. */
     val alternateNativeLibraryDir: String?
-    //    fun getAlternateNativeLibraryDir(abi: String): String? {
-    //        if (sourceDir == null) return null
-    //        return "${sourceDir}!lib/${abi}"
-    //
-    //    }
 
     /**
      * The filename of the .so file containing the runtime entry points.
@@ -97,7 +89,6 @@ class RuntimeData {
     ) {
         serviceInfo = null
         this.packageName = packageName
-        this.sourceDir = null
         this.nativeLibraryDir = nativeLibraryDir
         this.alternateNativeLibraryDir = null
         this.soFilename = soFilename
@@ -134,7 +125,6 @@ class RuntimeData {
     ) {
         this.serviceInfo = serviceInfo
         packageName = serviceInfo.packageName
-        this.sourceDir = null
         this.nativeLibraryDir = nativeLibraryDir
         this.alternateNativeLibraryDir = alternateNativeLibraryDir
         this.soFilename = soFilename

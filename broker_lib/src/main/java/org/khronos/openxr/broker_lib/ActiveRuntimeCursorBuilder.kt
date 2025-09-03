@@ -67,7 +67,7 @@ internal class ActiveRuntimeCursorBuilder(
             return
         }
         addRow(0, data)
-        if (data.sourceDir != null) {
+        if (data.alternateNativeLibraryDir != null) {
             addRow(1, data)
         }
     }
