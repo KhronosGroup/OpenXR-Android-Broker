@@ -21,7 +21,7 @@ android {
         applicationId "org.khronos.openxr.runtime_broker"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 5
+        versionCode 6
         versionName "1.0.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
