@@ -5,9 +5,7 @@ package org.khronos.openxr.broker_lib
 import android.database.MatrixCursor
 import android.provider.BaseColumns
 import java.security.InvalidParameterException
-import java.util.*
 import java.util.stream.Collectors
-import org.khronos.openxr.broker_lib.RuntimeFunctionsCursorBuilder.ColumnFiller
 import org.khronos.openxr.runtime_broker.utils.BrokerContract.Functions.Columns
 import org.khronos.openxr.runtime_broker.utils.RuntimeData
 
