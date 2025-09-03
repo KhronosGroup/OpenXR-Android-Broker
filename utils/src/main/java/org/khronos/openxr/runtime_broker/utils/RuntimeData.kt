@@ -1,14 +1,12 @@
-// Copyright 2020, Collabora, Ltd.
+// Copyright 2020-2024, Collabora, Ltd.
 // SPDX-License-Identifier: BSL-1.0
 package org.khronos.openxr.runtime_broker.utils
 
 import android.content.ComponentName
-import android.content.pm.ApplicationInfo
 import android.content.pm.ResolveInfo
 import android.content.pm.ServiceInfo
 import android.os.Bundle
 import android.util.Log
-import java.io.File
 import java.util.regex.Pattern
 import org.khronos.openxr.runtime_broker.utils.BrokerContract.BrokerType
 
@@ -25,12 +23,11 @@ class RuntimeData {
     /** The package name associated with the runtime */
     val packageName: String
 
-    /**
-     * The native library directory.
-     *
-     * @todo This might carry the wrong ABI-specific suffix, how to fix?
-     */
+    /** The native library directory, suitable only for a single ABI. */
     val nativeLibraryDir: String
+
+    /** Alternate native library directory, using the ability of dlopen to open inside of APKs. */
+    val alternateNativeLibraryDir: String?
 
     /**
      * The filename of the .so file containing the runtime entry points.
@@ -91,6 +88,7 @@ class RuntimeData {
         serviceInfo = null
         this.packageName = packageName
         this.nativeLibraryDir = nativeLibraryDir
+        this.alternateNativeLibraryDir = null
         this.soFilename = soFilename
         this.majorVersion = majorVersion.toLong()
         this.functions = functions
@@ -106,6 +104,8 @@ class RuntimeData {
      *
      * @param serviceInfo the ServiceInfo associated with the OpenXR runtime
      * @param nativeLibraryDir Full path to the directory containing the .so file
+     * @param alternateNativeLibraryDir Full path to the base APK plus ! and the directory for the
+     *   lib, if applicable.
      * @param soFilename the filename of the .so file containing the runtime entry points
      * @param majorVersion the major version of OpenXR implemented
      * @param functions Function name map
@@ -115,6 +115,7 @@ class RuntimeData {
     constructor(
         serviceInfo: ServiceInfo,
         nativeLibraryDir: String,
+        alternateNativeLibraryDir: String?,
         soFilename: String,
         majorVersion: Int,
         functions: Map<String, String>,
@@ -123,6 +124,7 @@ class RuntimeData {
         this.serviceInfo = serviceInfo
         packageName = serviceInfo.packageName
         this.nativeLibraryDir = nativeLibraryDir
+        this.alternateNativeLibraryDir = alternateNativeLibraryDir
         this.soFilename = soFilename
         this.majorVersion = majorVersion.toLong()
         this.functions = functions
@@ -151,6 +153,12 @@ class RuntimeData {
                 funcName
             } else null
         }
+
+        // For loading so directly from the archive
+        // e.g. applicationInfo.sourceDir!/lib/ABI
+        // Requires use of OpenXR loader 1.0.34 or newer!
+        private fun computeAlternateNativeLibDir(sourceDir: String?, abi: String): String? =
+            if (sourceDir != null) "${sourceDir}!lib/${abi}" else null
 
         /**
          * Get the ComponentName for a Service
@@ -216,31 +224,13 @@ class RuntimeData {
             val functions = getFunctionsMap(bundle)
             return RuntimeData(
                 info,
-                getAbiNativeLibraryDir(applicationInfo, abi, bundle.getString(soMetadataName)!!),
+                applicationInfo.sourceDir,
+                computeAlternateNativeLibDir(applicationInfo.sourceDir, abi),
                 bundle.getString(soMetadataName)!!,
                 bundle.getInt(versionMetadataName),
                 functions,
                 null,
             )
-        }
-
-        private fun getAbiNativeLibraryDir(
-            applicationInfo: ApplicationInfo,
-            abi: String,
-            soMetadataName: String,
-        ): String {
-            val extractNativeLibDir = applicationInfo.nativeLibraryDir
-            val soFile = File(extractNativeLibDir + File.separator + soMetadataName)
-
-            // If the file does not exist, it is assumed to be "uncompressed native libs"
-            // and loaded directly from the archive.
-            // e.g. applicationInfo.sourceDir!/lib/ABI
-            // Requires use of OpenXR loader 1.0.34 or newer!
-            if (!soFile.exists()) {
-                return applicationInfo.sourceDir + "!/lib/" + abi
-            }
-
-            return extractNativeLibDir
         }
     }
 }
