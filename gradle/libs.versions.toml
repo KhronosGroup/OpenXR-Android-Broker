@@ -1,8 +1,8 @@
-# Copyright 2020-2024, Collabora, Ltd.
+# Copyright 2020-2025, Collabora, Ltd.
 # SPDX-License-Identifier: BSL-1.0
 [versions]
 kotlin = '1.9.25'
-androidGradlePlugin = '8.4.1'
+androidGradlePlugin = "8.12.2"
 hilt = '2.51.1'
 
 # Version 7, in beta at last check, will fix the Gradle configuration cache warning.
