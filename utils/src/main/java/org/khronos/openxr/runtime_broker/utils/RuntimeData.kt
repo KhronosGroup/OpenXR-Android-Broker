@@ -3,12 +3,10 @@
 package org.khronos.openxr.runtime_broker.utils
 
 import android.content.ComponentName
-import android.content.pm.ApplicationInfo
 import android.content.pm.ResolveInfo
 import android.content.pm.ServiceInfo
 import android.os.Bundle
 import android.util.Log
-import java.io.File
 import java.util.regex.Pattern
 import org.khronos.openxr.runtime_broker.utils.BrokerContract.BrokerType
 
@@ -156,6 +154,9 @@ class RuntimeData {
             } else null
         }
 
+        // For loading so directly from the archive
+        // e.g. applicationInfo.sourceDir!/lib/ABI
+        // Requires use of OpenXR loader 1.0.34 or newer!
         private fun computeAlternateNativeLibDir(sourceDir: String?, abi: String): String? =
             if (sourceDir != null) "${sourceDir}!lib/${abi}" else null
 
@@ -224,31 +225,12 @@ class RuntimeData {
             return RuntimeData(
                 info,
                 applicationInfo.sourceDir,
-                getAbiNativeLibraryDir(applicationInfo, abi, bundle.getString(soMetadataName)!!),
+                computeAlternateNativeLibDir(applicationInfo.sourceDir, abi),
                 bundle.getString(soMetadataName)!!,
                 bundle.getInt(versionMetadataName),
                 functions,
                 null,
             )
-        }
-
-        private fun getAbiNativeLibraryDir(
-            applicationInfo: ApplicationInfo,
-            abi: String,
-            soMetadataName: String,
-        ): String {
-            val extractNativeLibDir = applicationInfo.nativeLibraryDir
-            val soFile = File(extractNativeLibDir + File.separator + soMetadataName)
-
-            // If the file does not exist, it is assumed to be "uncompressed native libs"
-            // and loaded directly from the archive.
-            // e.g. applicationInfo.sourceDir!/lib/ABI
-            // Requires use of OpenXR loader 1.0.34 or newer!
-            if (!soFile.exists()) {
-                return applicationInfo.sourceDir + "!/lib/" + abi
-            }
-
-            return extractNativeLibDir
         }
     }
 }
